@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LWR Area Intel</title>
+<meta name="description" content="What’s being built in Lakewood Ranch, LWR Southeast and the Soleta / Myakka City corridor: a map, weekly news and timeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm field guide; plain words, no paragraphs
+   IDEA: a county land-use map pinned up in a sales office, with a year dial
+   PICTURE: the to-scale map of LWR, LWR Southeast and the Soleta corridor
+   COLOUR and TYPE: ink navy, sand land, lake blue, construction orange; Space Grotesk + Inter
+   LAYOUT: tabs on top; map with detail panel beside (desktop) or below (phone) */
+:root{color-scheme:light dark;--bg:light-dark(#E9EEF1,#0B1620);--card:light-dark(#FFFFFF,#13212D);--ink:light-dark(#0F2233,#E8EEF3);--mute:light-dark(#5A6B78,#9AAAB6);--line:light-dark(#DDE3E8,#24384A);--soft:light-dark(#F3F6F8,#1A2B39);--blue:light-dark(#1D4E89,#7FB0EA);--orange:light-dark(#C2410C,#F59A5B);--purple:light-dark(#7C3AED,#B79BF7);--land:light-dark(#F3F1EA,#1B2a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;margin:0;line-height:1.1;text-wrap:balance}
+a{color:var(--blue)}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(15,34,51,.08)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,12px)}
+.mute{color:var(--mute)}.small{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
+.brand h1{font-size:22px}.brand p{margin:0;font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+@media(max-width:600px){.tabs{width:100%;justify-content:space-between}.tabs a{padding:10px 8px;font-size:13px}.brand h1{font-size:20px}}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:11px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><h1>What’s being built</h1><p id="upd">Lakewood Ranch · LWR Southeast · Soleta</p></div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#map">Map</a><a href="#week">This week</a><a href="#timeline">Timeline</a>
+  </nav>
+</div></header>
+
+<style>
+main{padding-block:16px 40px}
+.view{display:none}.view.on{display:block}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:1000px){.mapgrid{grid-template-columns:minmax(0,1fr) 360px}}
+.mapcard{overflow:hidden;background:var(--land)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:14px 14px 10px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroller{overflow:auto;height:420px;overscroll-behavior:contain;background:#F3F1EA}
+.map{position:relative;width:760px;aspect-ratio:1000/640}
+.zbar{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;align-items:center}
+.zb{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;padding:0 12px;font-weight:700;font-size:14px;cursor:pointer}
+.zb.sq{font-size:18px;padding:0}
+.pin.nb{transform:translate(-10px,-50%)}.pin.nb .l{font-weight:500;font-size:11px}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pin{position:absolute;display:flex;align-items:center;gap:5px;padding:4px;border:0;background:none;cursor:pointer;transform:translate(-13px,-50%);z-index:2}
+.pin .d{flex:none;box-sizing:border-box;box-shadow:0 1px 4px rgba(15,34,51,.3)}
+.pin .l{font-size:12px;font-weight:600;color:#0F2233;background:rgba(255,255,255,.88);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.pin.sel{z-index:3}.pin.sel .l{background:#fff;font-weight:700;box-shadow:0 1px 4px rgba(15,34,51,.25)}
+.pin.sel .d{outline:4px solid rgba(15,34,51,.25)}
+.home{position:absolute;transform:translate(-17px,-50%);display:flex;align-items:center;gap:6px;pointer-events:none;z-index:2}
+.home b{width:34px;height:34px;border-radius:50%;background:#0F2233;border:3px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(15,34,51,.35)}
+.home span{font-size:13px;font-weight:700;color:#0F2233;background:rgba(255,255,255,.92);border-radius:6px;padding:2px 6px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;padding:10px 14px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);background:var(--card)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:5px;border:2px solid var(--blue)}
+.yr{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px;background:var(--card);border-top:1px solid var(--line)}
+.yr .big{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:600;line-height:1}
+.yr .rng{flex:1 1 280px}
+.yr input{width:100%;height:44px;accent-color:#0F2233}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.hint{font-size:12px;color:var(--mute);padding:6px 14px 0}
+</style>
+<main class="wrap">
+<section id="v-map" class="view" aria-label="Map">
+  <div class="mapgrid">
+    <div>
+      <div class="card mapcard">
+        <div class="chips" role="group" aria-label="Show" id="chips"></div>
+        <div class="zbar" role="group" aria-label="Zoom"><button type="button" class="zb sq" data-z="out" aria-label="Zoom out">−</button><button type="button" class="zb sq" data-z="in" aria-label="Zoom in">+</button><button type="button" class="zb" data-z="waterside">Waterside</button><button type="button" class="zb" data-z="eastlwr">East LWR</button><button type="button" class="zb" data-z="soleta">Soleta</button><button type="button" class="zb" data-z="all">Whole area</button></div>
+        <div class="scroller" id="scroller">
+          <div class="map" id="map">
+            <svg viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="h3"><stop offset="0" stop-color="#F59E0B" stop-opacity=".48"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+                <radialGradient id="h2"><stop offset="0" stop-color="#F59E0B" stop-opacity=".34"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+                <radialGradient id="h1"><stop offset="0" stop-color="#F59E0B" stop-opacity=".2"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="1000" height="640" fill="#F3F1EA"/>
+              <rect width="1000" height="263" fill="#EFEDE4"/>
+              <g id="heat"></g>
+              <polygon points="337,26 471,26 471,122 337,135" fill="#1D4E89" fill-opacity=".06" stroke="#1D4E89" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="5 5"/>
+              <polygon id="lwrse-area" points="337,296 485,289 508,360 485,418 357,421 326,370" fill="#1D4E89" fill-opacity=".1" stroke="#1D4E89" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <path d="M985,285 C950,320 905,360 877,385 C850,410 820,430 795,445 C778,470 772,520 765,575 C755,605 720,612 680,608 C640,604 610,592 575,588 C550,592 530,615 515,640" fill="none" stroke="#B9D5E6" stroke-width="9" stroke-linecap="round"/>
+              <g fill="#B9D5E6"><ellipse cx="206" cy="334" rx="40" ry="16"/><ellipse cx="160" cy="367" rx="34" ry="14"/><ellipse cx="146" cy="315" rx="26" ry="11"/><ellipse cx="206" cy="386" rx="22" ry="10"/><ellipse cx="280" cy="209" rx="18" ry="9"/></g>
+              <polyline points="51,264 628,264 628,640" fill="none" stroke="#8C9AA5" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/>
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke="#D6D2C4"><polyline points="111,0 111,264" stroke-width="7"/><polyline points="210,0 213,89 220,161 230,264 241,377 243,431" stroke-width="7"/><polyline points="328,190 328,264" stroke-width="6"/><polyline points="577,267 577,560 566,640" stroke-width="6"/><polyline points="577,410 690,422 775,428 812,392 845,368" stroke-width="6"/><polyline points="51,264 328,264" stroke-width="8"/><polyline points="51,428 243,431 577,431" stroke-width="8"/><polyline points="51,103 111,122 220,161 328,190 577,267 877,383 999,434" stroke-width="10"/></g>
+                <g stroke="#FFFFFF"><polyline points="111,0 111,264" stroke-width="4"/><polyline points="210,0 213,89 220,161 230,264 241,377 243,431" stroke-width="4"/><polyline points="328,190 328,264" stroke-width="3"/><polyline points="577,267 577,560 566,640" stroke-width="3"/><polyline points="577,410 690,422 775,428 812,392 845,368" stroke-width="3"/><polyline points="51,264 328,264" stroke-width="5"/><polyline points="51,428 243,431 577,431" stroke-width="5"/><polyline points="51,103 111,122 220,161 328,190 577,267 877,383 999,434" stroke-width="6"/></g>
+                <line x1="51" y1="0" x2="38" y2="640" stroke="#C4BFAE" stroke-width="13"/><line x1="51" y1="0" x2="38" y2="640" stroke="#FBE7B5" stroke-width="8"/>
+                <polyline id="r-sr70" points="220,161 328,190"/>
+                <polyline id="r-uni" points="230,264 328,264"/>
+                <polyline id="r-brn" points="328,264 375,347 423,431"/>
+                <polyline id="r-fru" points="129,431 243,431"/>
+                <polyline id="r-lor" points="243,431 246,560"/>
+                <polyline id="r-rang" points="340,70 470,110 600,150 720,200"/>
+              </g>
+              <g font-family="Inter,sans-serif" font-size="10.5" fill="#5E6B73" font-weight="500">
+                <text x="58" y="16">I-75</text><text x="420" y="214" transform="rotate(17 420 214)">SR 70</text><text x="62" y="256">University Pkwy</text><text x="62" y="421">Fruitville Rd</text>
+                <text x="116" y="40" transform="rotate(90 116 40)">Lakewood Ranch Blvd</text><text x="217" y="20" transform="rotate(88 217 20)">Lorraine Rd</text>
+                <text x="582" y="290" transform="rotate(90 582 290)">Verna Rd / Myakka Rd</text><text x="640" y="410" transform="rotate(5 640 410)">Singletary Rd (approx.)</text>
+                <text x="640" y="198" fill="#B4541E">Rangeland ext. (route TBD)</text>
+              </g>
+              <g font-family="Inter,sans-serif" font-size="11" fill="#7A858C" font-weight="600" letter-spacing="2">
+                <text x="140" y="80">LAKEWOOD RANCH</text><text x="888" y="372">MYAKKA CITY</text><text x="590" y="506">OLD MIAKKA</text><text x="96" y="404">WATERSIDE</text>
+                <text x="640" y="254" font-size="9" letter-spacing="1">MANATEE</text><text x="640" y="282" font-size="9" letter-spacing="1">SARASOTA</text><text x="640" y="630" font-size="9" letter-spacing="1">SARASOTA</text><text x="900" y="630" font-size="9" letter-spacing="1">MANATEE</text>
+                <text x="660" y="628" font-size="9.5" fill="#6C93AA" font-style="italic" letter-spacing=".5">Myakka River (approx.)</text>
+              </g>
+              <g transform="translate(960,560)"><line y2="-26" stroke="#0F2233" stroke-width="1.5"/><path d="M0,-34 L5,-22 L-5,-22 Z" fill="#0F2233"/><text y="14" font-size="10" font-family="Inter,sans-serif" fill="#0F2233" text-anchor="middle" font-weight="600">N</text></g>
+              <g transform="translate(330,615)" font-family="Inter,sans-serif"><line x2="233" stroke="#0F2233" stroke-width="2"/><line y1="-5" y2="5" stroke="#0F2233" stroke-width="2"/><line x1="233" x2="233" y1="-5" y2="5" stroke="#0F2233" stroke-width="2"/><text x="116" y="-6" font-size="10" fill="#0F2233" text-anchor="middle">5 miles</text></g>
+            </svg>
+            <div id="pins"></div>
+            <div class="home" style="left:77.5%;top:65.8%" aria-label="Soleta Golf Club"><b><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="#F2C14E"/></svg></b><span>Soleta</span></div>
+          </div>
+        </div>
+        <div class="hint">Drag the map to move around. Zoom in to see every neighborhood name.</div>
+        <div class="legend"><span><i style="border-style:dashed;background:#fff"></i>Planned</span><span><i style="background:linear-gradient(90deg,var(--blue) 50%,#fff 50%)"></i>Building</span><span><i style="background:var(--blue)"></i>Open</span><span><i style="border:0;border-radius:4px;width:18px;background:radial-gradient(#F59E0B,rgba(245,158,11,0))"></i>Heating up</span><span><i style="border:2px solid #fff;background:#0F766E"></i>Neighborhood</span><span>Areas, river and planned routes are approximate</span></div>
+        <div class="yr">
+          <div><div class="small mute">Showing</div><div class="big" id="yrBig">2026</div><div class="small mute" id="yrNote">Today</div></div>
+          <div class="rng"><label for="yr" class="small mute">Drag to see what’s planned, building and open each year</label>
+            <input id="yr" type="range" min="2024" max="2030" step="1" value="2026">
+            <div class="ticks"><span>2024</span><span>’25</span><span><b>’26 today</b></span><span>’27</span><span>’28</span><span>’29</span><span>2030</span></div></div>
+        </div>
+      </div>
+    </div>
+    <style>
+    .detail{padding:20px;display:flex;flex-direction:column;gap:14px;align-self:start}
+    @media(min-width:1000px){.detail{position:sticky;top:84px}}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .kind{font-size:12px;font-weight:700;letter-spacing:.04em}
+    .stage{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px}
+    .detail h2{font-size:26px}.detail p{margin:0;color:var(--ink)}
+    .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .facts div{background:var(--soft);border-radius:12px;padding:10px 12px}
+    .facts small{display:block;font-size:12px;color:var(--mute)}.facts b{font-size:15px}
+    .bar{display:flex;gap:4px}.bar div{flex:1;text-align:center;font-size:10px;color:var(--mute)}
+    .bar span{display:block;height:10px;border-radius:3px;margin-bottom:3px}
+    .sub{font-size:13px;font-weight:700;color:var(--mute);margin:0}
+    .news{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+    .news li{font-size:14px;border-left:3px solid var(--line);padding-left:10px}
+    .news time{display:block;font-size:12px;color:var(--mute)}
+    .src{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}
+    </style>
+    <aside class="card detail" id="detail" aria-live="polite"></aside>
+  </div>
+
+  <style>
+  .two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+  @media(min-width:800px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .pad{padding:20px}.pad h3{font-size:20px;margin-bottom:12px}
+  .hot{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .hot li{display:flex;gap:12px;align-items:flex-start}
+  .heat{flex:none;display:flex;gap:2px;margin-top:5px}.heat i{width:8px;height:16px;border-radius:2px;background:var(--line)}.heat i.on{background:#F59E0B}
+  .hot b{display:block}.hot span{font-size:14px;color:var(--mute)}
+  .plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+  .plist button{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:left;border:0;background:none;padding:10px 8px;border-radius:10px;cursor:pointer;min-height:44px}
+  .plist button:hover{background:var(--soft)}.plist em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+  </style>
+  <div class="two">
+    <div class="card pad"><h3>Where it’s heating up</h3><ul class="hot" id="hot"></ul></div>
+    <div class="card pad"><h3>Projects</h3><ul class="plist" id="plist"></ul></div>
+  </div>
+  <div class="card pad" style="margin-top:16px"><h3>Neighborhoods</h3><p class="small mute" style="margin:-6px 0 10px">Grouped by area. Miles are straight-line to Soleta Golf Club.</p><ul class="plist" id="nlist"></ul></div>
+</section>
+
+<style>
+.lead{padding:22px}.lead h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:14px}
+.know{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:800px){.know{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.know li{background:var(--soft);border-radius:14px;padding:14px}
+.know b{display:block;font-size:16px;margin-bottom:4px}.know span{font-size:14px;color:var(--mute)}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.feed li:first-child{border-top:0}
+.feed time{font-size:13px;font-weight:700;white-space:nowrap}
+.sc{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px 2px 5px;margin-right:6px;vertical-align:2px;white-space:nowrap}.sc svg{width:13px;height:13px;flex:none}
+.sclegend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+
+.feed b{display:block;font-size:15px}.feed div>span{display:block;font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px;background:#FDE8DC;color:#7C2D12;vertical-align:1px}
+.go{border:0;background:none;color:var(--blue);font-weight:600;font-size:13px;padding:6px 0;cursor:pointer;text-decoration:underline}
+</style>
+<section id="v-week" class="view" aria-label="This week">
+  <div class="card lead"><div class="small mute" id="weekOf"></div><h2 id="headline"></h2><ul class="know" id="know"></ul></div>
+  <div class="two">
+    <div class="card pad" style="grid-column:1/-1;padding-block:14px"><div class="sclegend" id="sclegend" aria-label="Source types"></div></div>
+    <div class="card pad"><h3>New this week</h3><ul class="feed" id="newList"></ul></div>
+    <div class="card pad"><h3>Coming up</h3><ul class="feed" id="upList"></ul></div>
+  </div>
+</section>
+
+<style>
+.tl{padding:20px}.tl h3{font-size:20px;margin:18px 0 6px}.tl h3:first-child{margin-top:0}
+.tl .past{opacity:.6}
+</style>
+<section id="v-timeline" class="view" aria-label="Timeline">
+  <div class="card tl"><p class="small mute" style="margin:0 0 6px">Votes, groundbreakings and openings, newest at the bottom. Faded rows already happened.</p><div id="tl"></div></div>
+</section>
+
+<p class="small mute" id="status" style="margin-top:18px"></p>
+</main>
+
+<script type="application/json" id="snap">{"meta": {"updated": "2026-12-08", "weekOf": "Week of Dec 6, 2026", "headline": "The east side is getting funded: LWR Southeast bonds moved, and a builder bought land on Soleta’s road.", "know": [{"t": "LWR Southeast money is moving", "d": "The district board advanced the 2026 bonds on Dec 4. That pays for roads and pipes, so 2027 villages look on track."}, {"t": "Land changed hands near Soleta", "d": "M/I Homes bought 304 acres at SR 70 and Singletary. About 54 estate homes planned. Nothing filed yet."}, {"t": "Road money gets decided this week", "d": "FDOT’s 5-year hearing is Dec 9 (comments by Dec 11). Manatee meets the same day on pausing unstarted projects."}], "zones": [{"x": 414, "y": 356, "r": 150, "lvl": 3, "name": "LWR Southeast", "why": "Bonds approved, three roads under way, first villages in 2027."}, {"x": 790, "y": 420, "r": 130, "lvl": 2, "name": "Soleta and SR 70 east", "why": "M/I land buy, Soleta homesites, Rangeland on draft maps."}, {"x": 185, "y": 345, "r": 100, "lvl": 1, "name": "Waterside", "why": "Mostly built. Fruitville widening (2027–29) will help access."}]}, "projects": [{"id": "lwrse", "type": "hood", "name": "Lakewood Ranch Southeast", "short": "LWR Southeast", "x": 430, "y": 330, "start": 2025, "open": 2027, "summary": "Up to 5,000 homes between University Pkwy, Fruitville and Verna Rd. Roads and pipes are being paid for now. First villages open in 2027.", "facts": [["Homes", "~5,000"], ["Land", "4,100 acres"], ["Developer", "SMR"], ["Next", "Board · Jan 8"]], "sources": [["County approval (Your Observer)", "https://www.yourobserver.com/news/2025/jan/28/sarasota-county-approves-plan-for-huge-lakewood-ranch-expansion"], ["District agenda, Dec 4", "https://lakewoodranchstewardship.com/wp-content/uploads/2026/11/lwr-12-4-26-agenda-web-1.pdf"]]}, {"id": "waterside", "type": "hood", "name": "Waterside", "short": "Waterside village", "x": 178, "y": 298, "start": 2017, "open": 2021, "summary": "Lakewood Ranch’s lake village: seven lakes, 20+ miles of shoreline and a town center on Kingfisher Lake.", "facts": [["Homes", "5,000+"], ["2026 sales", "$550K–$3.5M+"], ["To Soleta", "25–35 min (est.)"], ["Status", "Building out"]], "sources": [["LakewoodRanch.com", "https://lakewoodranch.com"]]}, {"id": "waterbury", "type": "hood", "name": "Waterbury Park", "short": "Waterbury Park", "x": 327, "y": 221, "start": 2025, "open": 2025, "summary": "Neal’s 21-home enclave off Bourneside Blvd in eastern Lakewood Ranch. New semi-custom homes.", "facts": [["Homes", "21"], ["From", "$1.4M"], ["HOA", "$696/mo"], ["Builder", "Neal"]], "sources": [["Village page", "https://lakewoodranch.com/our-villages/waterbury-park/"]]}, {"id": "taylor", "type": "hood", "name": "Taylor Ranch", "short": "Taylor Ranch", "x": 404, "y": 78, "start": null, "open": null, "summary": "Approved in 2023 for up to 4,500 homes on 2,307 acres east of Bourneside. Area shown is approximate.", "facts": [["Homes", "Up to 4,500"], ["Land", "2,307 acres"], ["Approved", "2023"], ["Timing", "Not announced"]], "sources": [["Sarasota Magazine", "https://sarasotamagazine.com/home-and-real-estate/2023/03/lakewood-ranch-manatee-county-taylor-ranch"]]}, {"id": "soleta", "type": "hood", "name": "Soleta Golf Club homes", "short": "Soleta homes", "x": 792, "y": 440, "start": 2025, "open": 2026, "summary": "93 homesites on 537 acres by the Myakka River, built by John Cannon and Anchor. Club membership required to live here.", "facts": [["Homesites", "93"], ["Homes", "From ~$2.1M"], ["HOA", "$333/mo"], ["Access", "Singletary Rd"]], "sources": [["Zillow listing", "https://www.zillow.com/homedetails/11149-Price-Ln-Myakka-City-FL-34251/450465400_zpid"]]}, {"id": "mi", "type": "land", "name": "M/I Homes land buy", "short": "M/I land buy", "x": 803, "y": 358, "start": null, "open": null, "bought": 2026, "summary": "304-acre Montgomery Ranch at SR 70 and Singletary Rd, about $11M. Around 54 estate homes on 5-acre lots planned. Nothing filed yet.", "facts": [["Acres", "304"], ["Price", "~$11M"], ["Homes", "~54 estates"], ["Filed", "Not yet"]], "sources": [["Business Observer", "https://www.businessobserverfl.com/news/2026/nov/30/homebuilder-buys-myakka-city-ranch/"]]}, {"id": "sr70", "type": "road", "road": "sr70", "name": "SR 70 widening", "short": "SR 70", "x": 274, "y": 175, "start": 2025, "open": 2027, "summary": "Lorraine Rd to Bourneside Blvd, with roundabouts at Uihlein, Del Webb and Bourneside. Main route from LWR to Soleta.", "facts": [["Done", "Mid-2027"], ["Now", "Bourneside closed at SR 70"], ["Impact", "Slower this winter"], ["Agency", "FDOT"]], "sources": [["FDOT project page", "https://www.swflroads.com/project/414506-7"]]}, {"id": "uni", "type": "road", "road": "uni", "name": "University Pkwy widening", "short": "University Pkwy", "x": 274, "y": 264, "start": 2026, "open": 2027, "summary": "Four lanes from Lorraine to Bourneside (2.8 miles), paid for by the developer to serve LWR Southeast.", "facts": [["Length", "2.8 miles"], ["Lanes", "4"], ["Paid by", "SMR"], ["Latest", "+110 days"]], "sources": [["District agenda, Dec 4", "https://lakewoodranchstewardship.com/wp-content/uploads/2026/11/lwr-12-4-26-agenda-web-1.pdf"]]}, {"id": "brn", "type": "road", "road": "brn", "name": "Bourneside Blvd extension", "short": "Bourneside ext.", "x": 375, "y": 380, "start": 2026, "open": 2028, "summary": "A 4.8-mile extension south to Fruitville Rd through LWR Southeast. Opening year is an estimate.", "facts": [["Length", "4.8 miles"], ["To", "Fruitville Rd"], ["Paid by", "SMR"], ["Opens", "~2028 (est.)"]], "sources": [["Sarasota News Leader", "https://sarasotanewsleader.com/2025/02/page/53/"]]}, {"id": "fru", "type": "road", "road": "fru", "name": "Fruitville Rd widening", "short": "Fruitville", "x": 174, "y": 431, "start": 2027, "open": 2029, "summary": "Sarasota County widening from Debrecen to Lorraine. Better access to Waterside. Construction traffic until about 2029.", "facts": [["Starts", "Spring 2027"], ["Agency", "Sarasota Co."], ["Helps", "Waterside, LWR SE"], ["Ends", "~2029"]], "sources": [["WUSF", "https://wusf.org/text/transportation/2026-11-15/sarasota-county-playing-catch-up-roads-what-is-planned"]]}, {"id": "lor", "type": "road", "road": "lor", "name": "Lorraine Rd extension", "short": "Lorraine ext.", "x": 244, "y": 500, "start": 2027, "open": 2029, "summary": "Lorraine Rd extended south from Fruitville toward Palmer Blvd. Construction starts winter 2027.", "facts": [["Starts", "Winter 2027"], ["From", "Fruitville"], ["To", "Palmer Blvd"], ["Agency", "Sarasota Co."]], "sources": [["WUSF", "https://wusf.org/text/transportation/2026-11-15/sarasota-county-playing-catch-up-roads-what-is-planned"]]}, {"id": "rang", "type": "road", "road": "rang", "name": "Rangeland Pkwy extension", "short": "Rangeland ext.", "x": 600, "y": 150, "start": null, "open": null, "summary": "On Manatee’s draft plan maps as a future route into Myakka City. Not decided. Plan due May 2027.", "facts": [["Status", "Idea"], ["Decision", "By May 2027"], ["Route", "Not set"], ["Matters", "New route east"]], "sources": [["Your Observer", "https://www.yourobserver.com/news/2026/nov/25/manatee-comp-plan-amendments-delayed/"]]}, {"id": "myakkaranch", "type": "land", "name": "Myakka Ranch & Estates (for sale)", "short": "1,675 acres for sale", "x": 860, "y": 520, "start": null, "open": null, "sale": true, "summary": "1,675 acres next to TerraNova, listed for sale. Zoning allows up to 335 homes on 5-acre lots. Location approximate.", "facts": [["Acres", "1,675"], ["Allowed", "335 ranchettes"], ["Lots", "5 acres"], ["Status", "Listed, not sold"]], "sources": [["LoopNet listing", "https://www.loopnet.com/Listing/35905-Clay-Gully-Rd-Myakka-City-FL/38925214"]]}], "feed": [{"d": "2027-02-04", "t": "Manatee Commission: Ivy Run hearing (131 homes)", "w": "North of this area, but shows how this board treats east-county growth.", "u": "https://www.yourobserver.com/news/2026/dec/02/proposal-east-manatee-raises-concerns/"}, {"d": "2027-01-08", "t": "Stewardship District board meets", "w": "Watch LWR Southeast bond pricing: the money behind new villages.", "p": "lwrse", "u": "https://lakewoodranchstewardship.com/meeting-schedule"}, {"d": "2026-12-16", "t": "Manatee land use: 5-year capital plan update", "w": "Shows which east-county road and drainage projects survive the cuts.", "u": "https://www.mymanatee.org/connect/meetings-and-events/public-notices/meeting-details/december-16--2026---land-use-meeting"}, {"d": "2026-12-15", "t": "Manatee Commission: short-term rental rules", "w": "Matters for anyone renting a home short-term.", "u": "https://www.mymanatee.org/connect/meetings-and-events/public-notices/meeting-details/december-15--2026---regular-meeting"}, {"d": "2026-12-10", "t": "Planning Commission: Hotel Tara, 405 rooms at SR 70 and I-75", "w": "More services and traffic at the west end of the SR 70 corridor. Minor.", "u": "https://www.mymanatee.org/connect/meetings-and-events/public-notices/meeting-details/december-10--2026---planning-commission"}, {"d": "2026-12-09", "t": "FDOT 5-year road budget hearing (comments by Dec 11)", "w": "Where state money for SR 70, the main road to Soleta, gets locked in.", "p": "sr70", "big": true, "u": "https://www.fdot.gov/topics/fdot-work-program/district-1-wp-public-hearings"}, {"d": "2026-12-09", "t": "Manatee special meeting: budget cuts after Amendment 3", "w": "Unstarted projects may pause. The bigger exemption covers primary homes only.", "u": "https://www.wusf.org/politics-issues/2026-11-21/manatee-commissioners-warn-of-significant-reductions-following-amendment-3-passage"}, {"d": "2026-12-04", "t": "District board advances LWR Southeast bonds; University Pkwy +110 days", "w": "Roads and pipes are funded, so 2027 openings look on track.", "p": "lwrse", "big": true, "u": "https://lakewoodranchstewardship.com/wp-content/uploads/2026/11/lwr-12-4-26-agenda-web-1.pdf"}, {"d": "2026-12-03", "t": "SR 70: Bourneside closed at SR 70 for ~90 days", "w": "Slower drive to Soleta this winter, faster by mid-2027.", "p": "sr70", "u": "https://www.swflroads.com/project/414506-7"}, {"d": "2026-11-30", "t": "M/I Homes buys 304 acres at SR 70 and Singletary (~$11M)", "w": "Possible estate homes minutes from Soleta. No approvals filed yet.", "p": "mi", "big": true, "u": "https://www.businessobserverfl.com/news/2026/nov/30/homebuilder-buys-myakka-city-ranch/"}, {"d": "2026-11-25", "t": "Manatee delays comp plan to May 2027; Rangeland ext. on draft maps", "w": "Would add a route toward Soleta and open land near it. Not decided.", "p": "rang", "u": "https://www.yourobserver.com/news/2026/nov/25/manatee-comp-plan-amendments-delayed/"}, {"d": "2026-11-17", "t": "Sarasota approves Palmer Ranch East; Myakka River land made a preservation priority", "w": "Less building upstream of Soleta.", "u": "https://sarasotanewsleader.com/no-appeal-of-judges-ruling-in-d-r-horton-case-county-commission-decides-on-3-2-vote-but-smith-properties-purchase-to-be-pursued/"}, {"d": "2026-11-17", "t": "Taylor Morrison plans a third Esplanade: 333 homes in phase one", "w": "New golf-community supply to compare.", "u": "https://www.sarasotamagazine.com/home-and-real-estate/2026/11/lakewood-ranch-taylor-morrison-new-development-cammaray-esplanade"}, {"d": "2026-11-15", "t": "Fruitville widening starts spring 2027; Lorraine extension winter 2027", "w": "Better access to Waterside and LWR Southeast; construction until 2029.", "p": "fru", "u": "https://wusf.org/text/transportation/2026-11-15/sarasota-county-playing-catch-up-roads-what-is-planned"}, {"d": "2026-11-06", "t": "District board: Stillwater and The Reserve bonds; Rangeland engineering", "w": "More new homes coming across Lakewood Ranch.", "p": "rang", "u": "https://lakewoodranchstewardship.com/wp-content/uploads/2026/11/lwr-11-6-26-agenda-final-1.pdf"}], "neighborhoods": [{"id": "shoreview", "type": "nb", "name": "Shoreview", "short": "Shoreview", "area": "Waterside", "x": 169, "y": 326, "approx": false, "fit": "High", "miles": 13, "summary": "Lakefront pool homes; flood zone X on recent sales.", "watch": "Resale only; HOA ~$500/mo plus CDD.", "facts": [["Prices", "$825K–$2.4M sales"], ["Built", "2018–2021"], ["Homes", "301 (sold out)"], ["Water", "Two big lakes"]], "sources": [["Your Observer sales", "https://www.yourobserver.com/news/2025/mar/18/residential-real-estate-lakewood-ranch"]]}, {"id": "lakehousecove", "type": "nb", "name": "Lakehouse Cove", "short": "Lakehouse Cove", "area": "Waterside", "x": 191, "y": 353, "approx": false, "fit": "High", "miles": 13, "summary": "Largest Waterside neighborhood; activities director and resort pool.", "watch": "Production homes on smaller lots in places.", "facts": [["Prices", "~$700K–$2M+"], ["Built", "2019–now"], ["Homes", "~626"], ["Water", "Lake and preserve lots"]], "sources": [["LWR village page", "https://lakewoodranch.com/our-villages/waterside-lakehouse-cove/"]]}, {"id": "wildblue", "type": "nb", "name": "Wild Blue", "short": "Wild Blue", "area": "Waterside", "x": 197, "y": 367, "approx": true, "fit": "Low", "miles": 12, "summary": "Waterside’s top tier; new 30,000 sq ft clubhouse.", "watch": "Mostly priced above $1.5M.", "facts": [["Prices", "$1.9M–$6.8M sales"], ["Built", "2023–now"], ["Homes", "~500"], ["Water", "Lakefront lots"]], "sources": [["Stock Development", "https://www.stockdevelopment.com/projects/wild-blue-at-waterside"]]}, {"id": "shellstone", "type": "nb", "name": "Shellstone", "short": "Shellstone", "area": "Waterside", "x": 226, "y": 377, "approx": true, "fit": "Medium", "miles": 12, "summary": "Newest Waterside village; new-build incentives seen ($30K).", "watch": "Closest to Fruitville construction (2027–29).", "facts": [["Prices", "Villas $500K; homes $660K–$3.5M"], ["Built", "2024–now"], ["Homes", "Not published"], ["Water", "Some lake lots"]], "sources": [["LWR village page", "https://lakewoodranch.com/our-villages/shellstone-at-waterside/"]]}, {"id": "bungalow", "type": "nb", "name": "Bungalow Walk", "short": "Bungalow Walk", "area": "Waterside", "x": 217, "y": 315, "approx": true, "fit": "Low", "miles": 12, "summary": "Cheapest single-family in Waterside.", "watch": "Small homes, few pools; HOA $190/mo.", "facts": [["Prices", "$490K–$680K"], ["Built", "2024–2025"], ["Homes", "225"], ["Water", "Limited"]], "sources": [["LWR village page", "https://lakewoodranch.com/our-villages/waterside-bungalow-walk"]]}, {"id": "kingfisher", "type": "nb", "name": "Kingfisher Estates", "short": "Kingfisher Est.", "area": "Waterside", "x": 166, "y": 356, "approx": true, "fit": "Low", "miles": 13, "summary": "Walk to Waterside Place.", "watch": "Luxury custom homesites.", "facts": [["Prices", "From $2M"], ["Built", "2024–now"], ["Homes", "13 homesites"], ["Water", "On Kingfisher Lake"]], "sources": [["LWR village page", "https://lakewoodranch.com/our-villages/waterside-kingfisher-estates/"]]}, {"id": "emerald", "type": "nb", "name": "Emerald Landing", "short": "Emerald Landing", "area": "Waterside", "x": 134, "y": 342, "approx": false, "fit": "Low", "miles": 14, "summary": "Boat taxi to Waterside Place.", "watch": "Mostly townhomes; few pool homes.", "facts": [["Prices", "Towns $530K; homes $600Ks"], ["Built", "2023–now"], ["Homes", "Not published"], ["Water", "Water taxi dock"]], "sources": [["LWR village page", "https://lakewoodranch.com/our-villages/waterside-emerald-landing/"]]}, {"id": "nautique", "type": "nb", "name": "Nautique", "short": "Nautique", "area": "Waterside", "x": 131, "y": 325, "approx": true, "fit": "Low", "miles": 14, "summary": "Lake views next to Waterside Place.", "watch": "Townhomes only.", "facts": [["Prices", "Towns $430K–$550K"], ["Built", "2024–2025"], ["Homes", "Not published"], ["Water", "Kingfisher Lake"]], "sources": [["LWR village page", "https://lakewoodranch.com/our-villages/waterside-nautique"]]}, {"id": "avanti", "type": "nb", "name": "Avanti", "short": "Avanti", "area": "Waterside", "x": 120, "y": 379, "approx": true, "fit": "Low", "miles": 14, "summary": "Entry price into Waterside.", "watch": "Townhomes and small homes.", "facts": [["Prices", "High $300Ks–$500Ks"], ["Built", "2023–2024"], ["Homes", "166"], ["Water", "Some water views"]], "sources": [["LWR village page", "https://lakewoodranch.com/our-villages/waterside-avanti"]]}, {"id": "alcove", "type": "nb", "name": "The Alcove", "short": "The Alcove", "area": "Waterside", "x": 103, "y": 342, "approx": false, "fit": "Medium", "miles": 15, "summary": "Lakeside Neal Signature homes.", "watch": "Few homes; often sold out.", "facts": [["Prices", "From ~$1.3M–$1.5M"], ["Built", "2023–now"], ["Homes", "Small enclave"], ["Water", "Blue Heron Lake"]], "sources": [["Neal Signature (NewHomeSource)", "https://www.newhomesource.com/plan/neal-signature-homes-sarasota-fl-34240/2435631"]]}, {"id": "windward", "type": "nb", "name": "Windward", "short": "Windward", "area": "Fruitville side", "x": 234, "y": 397, "approx": false, "fit": "Medium", "miles": 12, "summary": "Gated, new, near I-75 and Fruitville.", "watch": "Production builder; Fruitville roadwork nearby.", "facts": [["Prices", "Villas $390K; homes $470K–$1M"], ["Built", "2021–now"], ["Homes", "Not published"], ["Water", "Community lakes"]], "sources": [["NewHomeSource", "https://www.newhomesource.com/community/fl/sarasota/windward-by-neal-communities/146786"]]}, {"id": "monterey", "type": "nb", "name": "Monterey", "short": "Monterey", "area": "Fruitville corridor", "x": 405, "y": 408, "approx": false, "fit": "High", "miles": 8, "summary": "Toll Brothers pool homes off Fruitville, about 7 miles east of I-75; amenities due fall 2027.", "watch": "Amenity center not built yet; LWR Southeast construction all around it.", "facts": [["Prices", "$724K–$1.8M"], ["Built", "2024–now"], ["Homes", "Not published"], ["Water", "Ponds and lakes"]], "sources": [["Toll Brothers", "https://www.tollbrothers.com/luxury-homes-for-sale/Florida/Monterey-at-Lakewood-Ranch"]]}, {"id": "isles", "type": "nb", "name": "The Isles", "short": "The Isles", "area": "East LWR", "x": 310, "y": 260, "approx": false, "fit": "High", "miles": 11, "summary": "New Toll pool homes on the east side of LWR.", "watch": "Next to years of LWR Southeast building.", "facts": [["Prices", "~$810K–$1.2M+"], ["Built", "2023–now"], ["Homes", "Not published"], ["Water", "Lake and preserve views"]], "sources": [["LWR village page", "https://lakewoodranch.com/our-villages/the-isles/"]]}, {"id": "lakeclub", "type": "nb", "name": "The Lake Club", "short": "The Lake Club", "area": "East LWR", "x": 248, "y": 248, "approx": true, "fit": "Low", "miles": 12, "summary": "LWR’s luxury enclave with its own clubhouse.", "watch": "Median sale ~$2.6M.", "facts": [["Prices", "$1.7M–$5.5M listings"], ["Built", "2015–now"], ["Homes", "Not published"], ["Water", "Big lakes"]], "sources": [["Bex Realty", "https://www.bexrealty.com/real-estate/Lakewood-Ranch/The-Lake-Club/"]]}, {"id": "cceast", "type": "nb", "name": "Country Club East", "short": "CC East", "area": "East LWR", "x": 252, "y": 193, "approx": false, "fit": "Medium", "miles": 12, "summary": "Golf optional; many pool homes.", "watch": "Some homes pre-2010; check age.", "facts": [["Prices", "$515K–$2.9M"], ["Built", "2005–2020s"], ["Homes", "Not published"], ["Water", "Lake and golf views"]], "sources": [["Bex Realty", "https://www.bexrealty.com/real-estate/Lakewood-Ranch/Country-Club-East/"]]}, {"id": "polorun", "type": "nb", "name": "Polo Run", "short": "Polo Run", "area": "East LWR", "x": 321, "y": 162, "approx": false, "fit": "Medium", "miles": 11, "summary": "Gated; average sale ~$708K.", "watch": "Smaller lots; check pool/spa.", "facts": [["Prices", "$400K–$950K"], ["Built", "2015–2020s"], ["Homes", "Not published"], ["Water", "Some lake lots"]], "sources": [["ZFC", "https://www.zfc.com/real-estate/Lakewood-Ranch/Polo-Run"]]}, {"id": "sapphire", "type": "nb", "name": "Sapphire Point", "short": "Sapphire Pt", "area": "East LWR", "x": 268, "y": 118, "approx": false, "fit": "Medium", "miles": 13, "summary": "Gated Pulte; average sale ~$699K.", "watch": "North of SR 70; longer drive.", "facts": [["Prices", "$485K–$1.4M"], ["Built", "2018–2025"], ["Homes", "Not published"], ["Water", "Some water views"]], "sources": [["Bex Realty", "https://www.bexrealty.com/real-estate/Lakewood-Ranch/Sapphire-Point/"]]}, {"id": "lnational", "type": "nb", "name": "Lakewood National", "short": "Lakewood Natl", "area": "East LWR", "x": 312, "y": 107, "approx": false, "fit": "Low", "miles": 12, "summary": "Two Arnold Palmer courses.", "watch": "Mix of sizes and prices.", "facts": [["Prices", "Mostly under $800K"], ["Built", "2017–now"], ["Homes", "900 acres"], ["Water", "Lake and golf views"]], "sources": [["Troon", "https://troon.com/course/lakewood-national-golf-club"]]}, {"id": "stillwater", "type": "nb", "name": "Stillwater", "short": "Stillwater", "area": "East LWR", "x": 325, "y": 203, "approx": true, "fit": "Low", "miles": 11, "summary": "Gated Lennar, off Bourneside near Waterbury.", "watch": "Small low-maintenance homes.", "facts": [["Prices", "From ~$520K"], ["Built", "Coming"], ["Homes", "105"], ["Water", "Preserve views"]], "sources": [["LWR village page", "https://lakewoodranch.com/our-villages/stillwater/"]]}, {"id": "starfarms", "type": "nb", "name": "Star Farms", "short": "Star Farms", "area": "North LWR", "x": 292, "y": 9, "approx": false, "fit": "Medium", "miles": 14, "summary": "Mix of builders; custom lakefront options.", "watch": "Far north of SR 70; production density.", "facts": [["Prices", "$325K–$4.4M"], ["Built", "2022–now"], ["Homes", "700 acres"], ["Water", "Lakes"]], "sources": [["Bex Realty", "https://www.bexrealty.com/real-estate/Lakewood-Ranch/Star-Farms/"]]}, {"id": "sweetwater", "type": "nb", "name": "Sweetwater", "short": "Sweetwater", "area": "North LWR", "x": 287, "y": 48, "approx": false, "fit": "Low", "miles": 13, "summary": "Value pricing.", "watch": "Small homes; far from Soleta.", "facts": [["Prices", "$370K–$900Ks"], ["Built", "2022–2025"], ["Homes", "Not published"], ["Water", "Some waterfront lots"]], "sources": [["M/I Homes", "https://www.mihomes.com/new-homes/florida/sarasota-metro/lakewood-ranch/sweetwater-at-lakewood-ranch"]]}, {"id": "esplanade", "type": "nb", "name": "Esplanade Golf & CC", "short": "Esplanade", "area": "North LWR", "x": 162, "y": 53, "approx": false, "fit": "Medium", "miles": 15, "summary": "Taylor Morrison golf club; many pool homes.", "watch": "Farthest LWR option from Soleta.", "facts": [["Prices", "Up to ~$1.65M"], ["Built", "2014–now"], ["Homes", "Not published"], ["Water", "Lake and golf views"]], "sources": [["GolfNow", "https://www.golfnow.com/courses/-2077-esplanade-lakewood-ranch-details"]]}, {"id": "panther", "type": "nb", "name": "Panther Ridge", "short": "Panther Ridge", "area": "SR 70 east", "x": 428, "y": 159, "approx": false, "fit": "Medium", "miles": 9, "summary": "Acreage estates; mostly flood zone X, high ground.", "watch": "Many homes built before 2010; well and septic.", "facts": [["Prices", "$1.0M–$3.1M"], ["Built", "1997–2017"], ["Homes", "4,500 acres"], ["Water", "Ponds; some spring-fed lakes"]], "sources": [["Sarasota Bay Real Estate", "https://sarasotabayrealestate.com/?p=24330"]]}, {"id": "berncreek", "type": "nb", "name": "Ranches at Bern Creek", "short": "Bern Creek", "area": "Fruitville side", "x": 369, "y": 398, "approx": false, "fit": "Low", "miles": 9, "summary": "5-acre homesites 4 miles from I-75.", "watch": "Most homes built before 2010.", "facts": [["Prices", "$850K–$3M"], ["Built", "1986–2000s"], ["Homes", "5–10 acre lots"], ["Water", "Ponds"]], "sources": [["LandSearch", "https://www.landsearch.com/properties/1701-bern-creek-loop-sarasota-fl-34240/5319695"]]}, {"id": "hiddenriver", "type": "nb", "name": "Hidden River", "short": "Hidden River", "area": "Myakka River", "x": 561, "y": 573, "approx": false, "fit": "Low", "miles": 6, "summary": "Fly-in and horse community with a river boat ramp.", "watch": "Older homes; check river flood zones.", "facts": [["Prices", "$600K lots; homes $800K–$1.4M"], ["Built", "1990s–2000s"], ["Homes", "~93 homes"], ["Water", "Myakka River"]], "sources": [["Estately listing", "https://www.estately.com/listings/info/4384-hidden-river-road"]]}, {"id": "terranova", "type": "nb", "name": "Estates at TerraNova", "short": "TerraNova", "area": "Myakka River", "x": 771, "y": 588, "approx": false, "fit": "Low", "miles": 4, "summary": "Next to Miakka Golf Club and TerraNova equestrian center.", "watch": "Estates from $3.3M.", "facts": [["Prices", "$3.3M–$10M"], ["Built", "2024–now"], ["Homes", "5–20 acre estates"], ["Water", "Myakka River"]], "sources": [["Zillow community", "https://www.zillow.com/community/estates-at-terranova/32093213_plid"]]}]}</script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = (u) => (typeof u === 'string' && u.startsWith('https://')) ? u : '';
+const COL = { hood: '#1D4E89', road: '#C2410C', land: '#7C3AED', nb: '#0F766E' };
+const KIND = { hood: 'New community', road: 'Road', land: 'Land deal', nb: 'Neighborhood' };
+const FIT = { High: '#0F766E', Medium: '#0F766E', Low: '#0F766E' };
+const FIT_ORDER = { High: 0, Medium: 1, Low: 2 };
+const STAGE_C = { Planned: ['#EEF1F4', '#374151'], Building: ['#FDE8DC', '#7C2D12'], Open: ['#DCF3E4', '#14532D'], 'Land bought': ['#EEE7FD', '#5B21B6'], 'For sale': ['#EEE7FD', '#5B21B6'], 'Not yet': ['#EEF1F4', '#374151'] };
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const now = new Date(); const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+const THIS_YEAR = Math.min(2030, Math.max(2024, now.getFullYear()));
+const fmtD = (d) => { const [y, m, dd] = String(d).split('-'); return MON[+m - 1] + ' ' + (+dd); };
+const S = { data: JSON.parse($('#snap').textContent), year: THIS_YEAR, filter: 'all', sel: 'lwrse', zoom: 1 };
+try { const f = localStorage.getItem('lwr.filter2'); if (f) S.filter = f; } catch (e) {}
+const FILTERS = [['all', 'All'], ['live', 'Places to live'], ['road', 'Roads'], ['land', 'Land deals']];
+if (!FILTERS.some((f) => f[0] === S.filter)) S.filter = 'all';
+
+const stageOf = (p, y) => {
+  if (p.type === 'nb') return 'Fit: ' + (p.fit || '—');
+  if (p.type === 'land' && p.start == null) return p.sale ? 'For sale' : (y >= (p.bought || 9999) ? 'Land bought' : 'Not yet');
+  if (p.start == null || y < p.start) return 'Planned';
+  if (p.open != null && y >= p.open) return 'Open';
+  return 'Building';
+};
+const projects = () => (S.data.projects || []);
+const hoods = () => (S.data.neighborhoods || []);
+const everything = () => projects().concat(hoods());
+const feed = () => (S.data.feed || []).slice().sort((a, b) => String(b.d).localeCompare(String(a.d)));
+const shows = (p) => S.filter === 'all' || (S.filter === 'live' && (p.type === 'nb' || p.type === 'hood')) || (S.filter === 'fit' && p.type === 'nb' && p.fit === 'High') || S.filter === p.type;
+
+function drawChips() {
+  $('#chips').innerHTML = FILTERS.map(([id, l]) => `<button type="button" class="chip" data-f="${id}" aria-pressed="${S.filter === id}">${l}</button>`).join('');
+}
+function drawRoads() {
+  for (const p of projects().filter((x) => x.road)) {
+    const el = document.getElementById('r-' + p.road); if (!el) continue;
+    const st = stageOf(p, S.year); const dim = S.filter !== 'all' && S.filter !== 'road';
+    const s = dim ? ['#C2410C', 4, '2 8', .15] : st === 'Open' ? ['#FFFFFF', 6, '', 1] : st === 'Building' ? ['#E0702E', 6, '12 6', 1] : ['#E0702E', 4, '2 8', .9];
+    el.setAttribute('stroke', s[0]); el.setAttribute('stroke-width', s[1]); el.setAttribute('stroke-dasharray', s[2]); el.setAttribute('opacity', s[3]);
+  }
+  const lw = projects().find((p) => p.id === 'lwrse');
+  if (lw) $('#lwrse-area').setAttribute('fill-opacity', S.year >= (lw.open || 9999) ? .18 : S.year >= (lw.start || 9999) ? .1 : .04);
+  const zs = (S.data.meta && S.data.meta.zones) || [];
+  $('#heat').innerHTML = zs.map((z) => `<circle cx="${+z.x || 0}" cy="${+z.y || 0}" r="${+z.r || 80}" fill="url(#h${Math.min(3, Math.max(1, +z.lvl || 1))})"/>`).join('');
+  $('#heat').setAttribute('opacity', S.year >= THIS_YEAR ? 1 : .5);
+}
+function pinHtml(p) {
+  const sel = p.id === S.sel, pos = `left:${(+p.x || 0) / 10}%;top:${(+p.y || 0) / 6.4}%`;
+  if (p.type === 'nb') {
+    const c = COL.nb, showL = sel || S.zoom >= 2.5;
+    return `<button type="button" class="pin nb${sel ? ' sel' : ''}" data-p="${esc(p.id)}" style="${pos}" aria-label="${esc(p.name)}"><span class="d" style="width:14px;height:14px;border-radius:50%;background:${c};border:2px solid #fff"></span>${showL ? `<span class="l">${esc(p.short || p.name)}</span>` : ''}</button>`;
+  }
+  const st = stageOf(p, S.year), c = COL[p.type] || COL.hood, size = p.type === 'road' ? 16 : 22;
+  let fill = c, border = '3px solid #fff';
+  if (st === 'Planned' || st === 'Not yet' || st === 'For sale') { fill = '#fff'; border = '3px dashed ' + c; }
+  if (st === 'Building') { fill = `linear-gradient(90deg,${c} 50%,#fff 50%)`; border = '3px solid ' + c; }
+  const shape = p.type === 'land' ? 'border-radius:3px;transform:rotate(45deg)' : p.type === 'road' ? 'border-radius:5px' : 'border-radius:50%';
+  return `<button type="button" class="pin${sel ? ' sel' : ''}" data-p="${esc(p.id)}" style="${pos}" aria-label="${esc(p.name)}, ${st} in ${S.year}"><span class="d" style="width:${size}px;height:${size}px;background:${fill};border:${border};${shape}"></span><span class="l">${esc(p.short || p.name)}</span></button>`;
+}
+function drawPins() {
+  $('#pins').innerHTML = hoods().filter(shows).map(pinHtml).join('') + projects().filter(shows).map(pinHtml).join('');
+}
+function drawDetail() {
+  const p = everything().find((x) => x.id === S.sel) || projects()[0]; if (!p) { $('#detail').innerHTML = '<p class="mute">Nothing here yet.</p>'; return; }
+  const src = (p.sources || []).filter((s) => safeUrl(s[1]));
+  const srcHtml = src.length ? `<div><p class="sub" style="margin-bottom:6px">Sources</p><div class="src">${src.map((s) => `<a href="${esc(safeUrl(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('')}</div></div>` : '';
+  const facts = `<div class="facts">${(p.facts || []).map((f) => `<div><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join('')}</div>`;
+  if (p.type === 'nb') {
+    const c = FIT[p.fit] || FIT.Low;
+    $('#detail').innerHTML = `<div class="row"><span class="kind" style="color:${COL.nb}">Neighborhood · ${esc(p.area)}</span></div>
+      <h2>${esc(p.name)}</h2><p>${esc(p.summary)}</p>
+      <p class="small"><b>Watch:</b> ${esc(p.watch)}</p>
+      ${facts}
+      <p class="small mute">About ${esc(p.miles)} miles from Soleta in a straight line. Drive time is longer.${p.approx ? ' Pin position is approximate.' : ''}</p>
+      ${srcHtml}`;
+    return;
+  }
+  const st = stageOf(p, S.year), sc = STAGE_C[st] || STAGE_C.Planned, c = COL[p.type] || COL.hood;
+  const bar = [2024, 2025, 2026, 2027, 2028, 2029, 2030].map((y) => {
+    const s = stageOf(p, y); const bg = s === 'Open' ? c : (s === 'Building' || s === 'Land bought') ? `repeating-linear-gradient(135deg,${c} 0 4px,#fff 4px 7px)` : 'var(--line)';
+    return `<div><span style="background:${bg};${y === S.year ? 'outline:2px solid var(--ink);outline-offset:1px' : ''}"></span>’${String(y).slice(2)}</div>`;
+  }).join('');
+  const rel = feed().filter((f) => f.p === p.id).slice(0, 4);
+  $('#detail').innerHTML = `<div class="row"><span class="kind" style="color:${c}">${KIND[p.type] || ''}</span><span class="stage" style="background:${sc[0]};color:${sc[1]}">${esc(st)}${st === 'For sale' ? '' : ' in ' + S.year}</span></div>
+    <h2>${esc(p.name)}</h2><p>${esc(p.summary)}</p>
+    ${facts}
+    <div><p class="sub" style="margin-bottom:6px">Timeline</p><div class="bar">${bar}</div></div>
+    ${rel.length ? `<div><p class="sub" style="margin-bottom:6px">In the news</p><ul class="news">${rel.map((f) => `<li><time>${fmtD(f.d)}${f.d > today ? ' · upcoming' : ''}</time>${srcChip(f)}${esc(f.t)}</li>`).join('')}</ul></div>` : ''}
+    ${srcHtml}`;
+}
+function drawLists() {
+  const zs = (S.data.meta && S.data.meta.zones) || [];
+  $('#hot').innerHTML = zs.slice().sort((a, b) => (b.lvl || 0) - (a.lvl || 0)).map((z) => `<li><span class="heat" aria-label="Heat ${+z.lvl || 0} of 3">${[1, 2, 3].map((i) => `<i class="${i <= z.lvl ? 'on' : ''}"></i>`).join('')}</span><div><b>${esc(z.name)}</b><span>${esc(z.why)}</span></div></li>`).join('');
+  $('#plist').innerHTML = projects().map((p) => `<li><button type="button" data-p="${esc(p.id)}"><span>${esc(p.name)}</span><em>${esc(stageOf(p, S.year))}</em></button></li>`).join('');
+  const ns = hoods().slice().sort((a, b) => String(a.area).localeCompare(String(b.area)) || String(a.name).localeCompare(String(b.name)));
+  $('#nlist').innerHTML = ns.map((n) => `<li><button type="button" data-p="${esc(n.id)}"><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${FIT[n.fit] || FIT.Low};margin-right:8px"></i>${esc(n.name)} <small class="mute">· ${esc(n.area)}</small></span><em>${esc((n.facts && n.facts[0] && n.facts[0][1]) || '')} · ${esc(n.miles)} mi</em></button></li>`).join('');
+}
+const SRC = {
+  county: ['County meeting', '#DBEAFE', '#1E3A8A', '<path d="M3 9h18M5 9v9M9 9v9M15 9v9M19 9v9M3 21h18M12 3l9 5H3z"/>'],
+  district: ['District board', '#EDE9FE', '#4C1D95', '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.2 1.3-4 3.5-4s3.5 1.8 3.5 4"/>'],
+  state: ['State / FDOT', '#FFEDD5', '#7C2D12', '<path d="M8 3L4 21M16 3l4 18M12 5v3M12 11v3M12 17v3"/>'],
+  permit: ['Permit / filing', '#FEF3C7', '#78350F', '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'],
+  developer: ['Developer', '#DCFCE7', '#14532D', '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>'],
+  news: ['News', '#F1F5F9', '#334155', '<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/>']
+};
+function srcType(f) {
+  if (f && SRC[f.s]) return f.s;
+  let h = ''; try { h = new URL(f.u).hostname.replace(/^www\./, ''); } catch (e) {}
+  if (/mymanatee\.org|manateeclerk\.com|scgov\.net|sarasotaclerk\.com|sarasotacountyschools|manateeschools/.test(h)) return 'county';
+  if (/lakewoodranchstewardship\.com/.test(h)) return 'district';
+  if (/fdot\.gov|swflroads\.com|mympo|sarasotamanateempo/.test(h)) return 'state';
+  if (/swfwmd\.state\.fl\.us|permit/.test(h)) return 'permit';
+  if (/lakewoodranch\.com|tollbrothers|nealcommunities|stockdevelopment|homesbytowne|davidweekley|lennar|pulte|mihomes|drhorton|soleta/.test(h)) return 'developer';
+  return 'news';
+}
+const srcChip = (f) => { const k = srcType(f), v = SRC[k]; return `<em class="sc" style="background:${v[1]};color:${v[2]}" title="${v[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v[3]}</svg>${v[0]}</em>`; };
+function feedRow(f) {
+  const u = safeUrl(f.u);
+  return `<li><time>${fmtD(f.d)}</time><div><b>${srcChip(f)}${f.big ? '<span class="tag">Big</span>' : ''}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" style="color:inherit">${esc(f.t)}</a>` : esc(f.t)}</b><span>${esc(f.w)}</span>${f.p && projects().some((p) => p.id === f.p) ? `<button type="button" class="go" data-show="${esc(f.p)}">See on map</button>` : ''}</div></li>`;
+}
+function drawWeek() {
+  const m = S.data.meta || {};
+  $('#weekOf').textContent = m.weekOf || ''; $('#headline').textContent = m.headline || 'No brief yet.';
+  $('#know').innerHTML = (m.know || []).map((k) => `<li><b>${esc(k.t)}</b><span>${esc(k.d)}</span></li>`).join('');
+  const cut = new Date(now.getTime() - 14 * 864e5); const cutS = cut.getFullYear() + '-' + String(cut.getMonth() + 1).padStart(2, '0') + '-' + String(cut.getDate()).padStart(2, '0');
+  const past = feed().filter((f) => f.d <= today && f.d >= cutS);
+  const up = feed().filter((f) => f.d > today).reverse();
+  $('#sclegend').innerHTML = Object.keys(SRC).map((k) => srcChip({ s: k })).join('');
+  $('#newList').innerHTML = past.length ? past.map(feedRow).join('') : '<li><span class="mute">Nothing new in the past two weeks.</span></li>';
+  $('#upList').innerHTML = up.length ? up.map(feedRow).join('') : '<li><span class="mute">No meetings on the calendar yet.</span></li>';
+}
+function drawTimeline() {
+  const ev = feed().map((f) => ({ d: f.d, t: f.t, p: f.p, u: f.u, s: f.s, src: true }));
+  for (const p of projects()) {
+    if (p.start && p.type === 'road') ev.push({ d: p.start + '-00', t: p.name + ': construction starts', p: p.id, est: true });
+    if (p.open) ev.push({ d: p.open + '-00', t: p.name + (p.type === 'road' ? ': opens' : ': first homes open'), p: p.id, est: true });
+  }
+  const rows = ev.filter((e) => e.d >= '2026-11').sort((a, b) => a.d.localeCompare(b.d));
+  let html = '', last = '';
+  for (const e of rows) {
+    const [y, m] = e.d.split('-'); const key = m === '00' ? y : MON[+m - 1] + ' ' + y;
+    if (key !== last) { html += `<h3>${esc(key)}${m === '00' ? ' <span class="small mute">(month not set)</span>' : ''}</h3><ul class="feed">`; last = key; }
+    html += `<li class="${e.d < today && m !== '00' ? 'past' : ''}"><time>${m === '00' ? y : fmtD(e.d)}</time><div><b>${e.src ? srcChip(e) : ''}${esc(e.t)}</b>${e.p && projects().some((p) => p.id === e.p) ? `<button type="button" class="go" data-show="${esc(e.p)}">See on map</button>` : ''}</div></li>`;
+  }
+  $('#tl').innerHTML = html.replace(/<h3>/g, (s, i) => (i ? '</ul>' : '') + s) + (html ? '</ul>' : '<p class="mute">Nothing scheduled.</p>');
+}
+function drawReady() { return;
+  const m = S.data.meta || {};
+  $('#trig').innerHTML = (m.triggers || []).map((t) => `<tr><td data-l="Signal">${esc(t.s)}</td><td data-l="Target">${esc(t.t)}</td><td data-l="Now">${esc(t.n)}</td><td data-l="Met" class="${t.m ? 'yes' : 'no'}">${t.m ? 'Yes' : 'Not yet'}</td></tr>`).join('');
+  $('#trigNote').textContent = m.trigNote || '';
+  $('#crit').innerHTML = (m.criteria || []).map((c) => `<li>${esc(c)}</li>`).join('');
+}
+function drawYear() {
+  $('#yr').value = S.year; $('#yrBig').textContent = S.year;
+  $('#yrNote').textContent = S.year === THIS_YEAR ? 'Today' : S.year < THIS_YEAR ? 'Looking back' : 'Scheduled';
+}
+function drawMap() { drawYear(); drawChips(); drawRoads(); drawPins(); drawDetail(); drawLists(); }
+function drawAll() {
+  drawMap(); drawWeek(); drawTimeline(); drawReady();
+  const m = S.data.meta || {};
+  $('#upd').textContent = 'Lakewood Ranch · LWR Southeast · Soleta' + (m.updated ? ' · updated ' + fmtD(m.updated) : '');
+}
+function sizeMap() {
+  const sc = $('#scroller'), w = sc.clientWidth || 760;
+  sc.style.height = Math.round(Math.min(Math.max(w * 0.64, 340), 640)) + 'px';
+  $('#map').style.width = Math.round(Math.max(w, 760) * S.zoom) + 'px';
+}
+function centerOn(x, y, smooth) {
+  const sc = $('#scroller'), m = $('#map');
+  sc.scrollTo({ left: Math.max(0, (x / 1000) * m.offsetWidth - sc.clientWidth / 2), top: Math.max(0, (y / 640) * m.offsetHeight - sc.clientHeight / 2), behavior: smooth ? 'smooth' : 'auto' });
+}
+function setZoom(z, cx, cy) {
+  const sc = $('#scroller'), m = $('#map');
+  if (cx == null) { cx = ((sc.scrollLeft + sc.clientWidth / 2) / m.offsetWidth) * 1000; cy = ((sc.scrollTop + sc.clientHeight / 2) / m.offsetHeight) * 640; }
+  S.zoom = Math.min(5, Math.max(1, z)); sizeMap(); drawPins(); centerOn(cx, cy, false);
+}
+const PRESETS = { waterside: [3.4, 175, 350], eastlwr: [2.4, 300, 220], soleta: [2.4, 790, 440], all: [1, 500, 320] };
+function select(id, scroll) {
+  S.sel = id; drawPins(); drawDetail();
+  if (scroll) {
+    const p = everything().find((x) => x.id === id);
+    if (p) { if (p.type === 'nb' && S.zoom < 2.5) setZoom(2.6, p.x, p.y); else centerOn(p.x, p.y, true); }
+    if (window.innerWidth < 1000) $('#detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+const VIEWS = ['map', 'week', 'timeline'];
+function route() {
+  const h = location.hash.slice(1); const v = VIEWS.includes(h) ? h : 'map';
+  for (const id of VIEWS) $('#v-' + id).classList.toggle('on', id === v);
+  document.querySelectorAll('.tabs a').forEach((a) => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('click', (e) => {
+  const z = e.target.closest('[data-z]'); if (z) { const k = z.dataset.z; if (k === 'in') setZoom(S.zoom * 1.5); else if (k === 'out') setZoom(S.zoom / 1.5); else { const pr = PRESETS[k]; setZoom(pr[0], pr[1], pr[2]); } return; }
+  const f = e.target.closest('[data-f]'); if (f) { S.filter = f.dataset.f; try { localStorage.setItem('lwr.filter2', S.filter); } catch (er) {} drawChips(); drawRoads(); drawPins(); return; }
+  const p = e.target.closest('[data-p]'); if (p) { select(p.dataset.p, !!p.closest('.plist') || window.innerWidth < 1000); return; }
+  const g = e.target.closest('[data-show]'); if (g) { if (S.filter !== 'all') { S.filter = 'all'; drawChips(); drawRoads(); } location.hash = 'map'; select(g.dataset.show, true); }
+});
+$('#yr').addEventListener('input', (e) => { S.year = +e.target.value; drawYear(); drawRoads(); drawPins(); drawDetail(); drawLists(); });
+document.addEventListener('keydown', (e) => {
+  if (e.target === $('#yr') || !$('#v-map').classList.contains('on')) return;
+  if (e.key === 'ArrowRight' && S.year < 2030) { S.year++; drawMap(); } else if (e.key === 'ArrowLeft' && S.year > 2024) { S.year--; drawMap(); }
+});
+route(); drawAll();
+sizeMap(); centerOn(430, 330, false);
+const roMap = new ResizeObserver(() => { const sc = $('#scroller'), m = $('#map'); const cx = ((sc.scrollLeft + sc.clientWidth / 2) / (m.offsetWidth || 1)) * 1000, cy = ((sc.scrollTop + sc.clientHeight / 2) / (m.offsetHeight || 1)) * 640; sizeMap(); centerOn(cx, cy, false); });
+roMap.observe($('#scroller'));
+
+const status = (t) => { $('#status').textContent = t; };
+fetch('data.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((d) => {
+  if (d && d.projects) { S.data = d; if (!everything().some((p) => p.id === S.sel)) S.sel = projects()[0].id; drawAll(); }
+  const m = S.data.meta || {}; status('Updated ' + (m.updated ? fmtD(m.updated) : '') + '. Unofficial guide built from public records and news; map positions and planned routes are approximate. Check sources before relying on any detail.');
+}).catch(() => status('Showing the built-in copy of the data.'));
+}
+</script>
+</body>
+</html>

@@ -350,7 +350,7 @@ function drawDetail() {
   if (p.type === 'nb') {
     const c = FIT[p.fit] || FIT.Low;
     $('#detail').innerHTML = `<div class="row"><span class="kind" style="color:${COL.nb}">Neighborhood · ${esc(p.area)}</span></div>
-      <h2>${esc(p.name)}</h2><div class="badges"><span class="stage" style="background:${nbColor(p)}22;color:#0F2233"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${nbColor(p)};margin-right:6px"></span>${esc(AGE_SHORT[ageOf(p)])}</span></div><p>${esc(p.summary)}</p>
+      <h2>${esc(p.name)}</h2><div class="badges"><span class="stage" style="background:${nbColor(p)}33;color:var(--ink)"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${nbColor(p)};margin-right:6px"></span>${esc(AGE_SHORT[ageOf(p)])}</span></div><p>${esc(p.summary)}</p>
       <p class="small"><b>Watch:</b> ${esc(p.watch)}</p>
       ${web}
       ${facts}

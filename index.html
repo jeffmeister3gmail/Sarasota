@@ -62,6 +62,7 @@ main{padding-block:16px 40px}
 .zb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pin.nb{transform:translate(-10px,-50%)}.pin.nb .l{font-weight:500;font-size:11px}
 .map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pin .l{transition:transform .12s}.pin.sel{z-index:4}
 .pin{position:absolute;display:flex;align-items:center;gap:5px;padding:4px;border:0;background:none;cursor:pointer;transform:translate(-13px,-50%);z-index:2}
 .pin .d{flex:none;box-sizing:border-box;box-shadow:0 1px 4px rgba(15,34,51,.3)}
 .pin .l{font-size:12px;font-weight:600;color:#0F2233;background:rgba(255,255,255,.88);border-radius:6px;padding:2px 6px;white-space:nowrap}
@@ -295,7 +296,32 @@ function pinHtml(p) {
 }
 function drawPins() {
   $('#pins').innerHTML = hoods().filter(shows).map(pinHtml).join('') + projects().filter(shows).map(pinHtml).join('');
+  requestAnimationFrame(declutter);
 }
+function declutter() {
+  const pins = [...document.querySelectorAll('#pins .pin')]; if (!pins.length) return;
+  const placed = [];
+  document.querySelectorAll('.home').forEach((h) => placed.push({ r: h.getBoundingClientRect(), o: null }));
+  pins.forEach((p) => { const d = p.querySelector('.d'); if (d) placed.push({ r: d.getBoundingClientRect(), o: p }); });
+  const rank = (p) => (p.classList.contains('sel') ? 0 : p.classList.contains('nb') ? 2 : 1);
+  const order = pins.filter((p) => p.querySelector('.l')).sort((a, b) => rank(a) - rank(b));
+  for (const p of order) {
+    const l = p.querySelector('.l'), d = p.querySelector('.d'); l.style.transform = '';
+    const r0 = l.getBoundingClientRect(), dw = d ? d.getBoundingClientRect().width : 14, lw = r0.width + dw + 12, h = r0.height;
+    const opts = [[0, 0], [0, -h * .8], [0, h * .8], [-lw, 0], [-lw, -h * .8], [-lw, h * .8], [0, -h * 1.6], [0, h * 1.6], [-lw, -h * 1.6], [-lw, h * 1.6]];
+    let best = opts[0], score = Infinity;
+    for (const [dx, dy] of opts) {
+      const a = { l: r0.left + dx - 2, r: r0.right + dx + 2, t: r0.top + dy - 1, b: r0.bottom + dy + 1 }; let s = 0;
+      for (const q of placed) { if (q.o === p) continue; const ox = Math.min(a.r, q.r.right) - Math.max(a.l, q.r.left), oy = Math.min(a.b, q.r.bottom) - Math.max(a.t, q.r.top); if (ox > 0 && oy > 0) s += ox * oy; }
+      s += (Math.abs(dx) > 0 ? 2 : 0) + Math.abs(dy) * .05;
+      if (s < score) { score = s; best = [dx, dy]; if (s < 3) break; }
+    }
+    if (best[0] || best[1]) l.style.transform = `translate(${Math.round(best[0])}px,${Math.round(best[1])}px)`;
+    placed.push({ r: l.getBoundingClientRect(), o: p });
+  }
+}
+let _dcT; window.addEventListener('resize', () => { clearTimeout(_dcT); _dcT = setTimeout(declutter, 150); });
+
 function drawDetail() {
   const p = everything().find((x) => x.id === S.sel) || projects()[0]; if (!p) { $('#detail').innerHTML = '<p class="mute">Nothing here yet.</p>'; return; }
   const src = (p.sources || []).filter((s) => safeUrl(s[1]));

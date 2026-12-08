@@ -50,15 +50,28 @@ main{padding-block:16px 40px}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 @media(min-width:1000px){.mapgrid{grid-template-columns:minmax(0,1fr) 360px}}
 .mapcard{overflow:hidden;background:var(--land)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:14px 14px 10px}
+.chips{display:flex;flex-wrap:nowrap;gap:6px;padding:12px 14px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips .chip{flex:none}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .weblink{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;text-decoration:none;min-height:44px}.weblink:hover{opacity:.9}
 .scroller{overflow:auto;height:420px;overscroll-behavior:contain;background:#F3F1EA}
 .map{position:relative;width:760px;aspect-ratio:1000/640}
-.zbar{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;align-items:center}
-.zb{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;padding:0 12px;font-weight:700;font-size:14px;cursor:pointer}
+.mapwrap{position:relative}
+.zbar{position:absolute;top:10px;left:10px;right:10px;z-index:6;display:flex;flex-wrap:nowrap;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;pointer-events:none}.zbar::-webkit-scrollbar{display:none}.zbar .zb{pointer-events:auto;flex:none;box-shadow:0 1px 4px rgba(15,34,51,.18)}
+.mleg{position:absolute;left:10px;bottom:20px;z-index:6;background:rgba(255,255,255,.96);border-radius:12px;padding:6px 8px;box-shadow:0 2px 8px rgba(15,34,51,.2);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:calc(100% - 20px)}
+.mleg .seg{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute)}.mleg .seg span{margin-right:2px}@media(max-width:600px){.mleg{flex-wrap:nowrap;padding:4px 6px;gap:4px}.mleg .seg span{display:none}.mleg .seg button{padding:3px 8px;min-height:30px}.mleg .items{flex-wrap:nowrap}.mleg .items button{padding:3px 5px;font-size:11px;gap:4px;min-height:30px}}
+.mleg .seg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;min-height:32px}
+.mleg .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mleg .items{display:flex;flex-wrap:wrap;gap:4px}
+.mleg .items button{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:none;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:600;color:#0F2233;cursor:pointer;min-height:32px}
+.mleg .items button[aria-pressed=true]{border-color:var(--ink);background:#fff}
+.mleg .items i{width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(15,34,51,.25)}
+.mleg .tip{font-size:11px;color:var(--mute)}@media(max-width:600px){.mleg{flex-wrap:nowrap;padding:4px 6px;gap:4px}.mleg .seg span{display:none}.mleg .seg button{padding:3px 8px;min-height:30px}.mleg .items{flex-wrap:nowrap}.mleg .items button{padding:3px 5px;font-size:11px;gap:4px;min-height:30px}}
+@media(max-width:600px){.scroller{height:62vh}}
+.zb{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:40px;min-height:36px;padding:0 10px;font-weight:700;font-size:13px;cursor:pointer}
 .zb.sq{font-size:18px;padding:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 2px}.badges .stage{white-space:nowrap}
+.facts .fx{display:block;margin-top:2px;font-size:12px;color:var(--mute);text-transform:none;letter-spacing:0}
 .zb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pin.nb{transform:translate(-10px,-50%)}.pin.nb .l{font-weight:500;font-size:11px}
 .map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -67,7 +80,7 @@ main{padding-block:16px 40px}
 .pin .d{flex:none;box-sizing:border-box;box-shadow:0 1px 4px rgba(15,34,51,.3)}
 .pin .l{font-size:12px;font-weight:600;color:#0F2233;background:rgba(255,255,255,.88);border-radius:6px;padding:2px 6px;white-space:nowrap}
 .pin.sel{z-index:3}.pin.sel .l{background:#fff;font-weight:700;box-shadow:0 1px 4px rgba(15,34,51,.25)}
-.pin.sel .d{outline:4px solid rgba(15,34,51,.25)}
+.pin.sel .d{outline:3px solid #0F2233;outline-offset:2px}
 .home{position:absolute;transform:translate(-17px,-50%);display:flex;align-items:center;gap:6px;pointer-events:none;z-index:2}
 .home b{width:34px;height:34px;border-radius:50%;background:#0F2233;border:3px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(15,34,51,.35)}
 .home span{font-size:13px;font-weight:700;color:#0F2233;background:rgba(255,255,255,.92);border-radius:6px;padding:2px 6px}
@@ -86,6 +99,7 @@ main{padding-block:16px 40px}
     <div>
       <div class="card mapcard">
         <div class="chips" role="group" aria-label="Show" id="chips"></div>
+                <div class="mapwrap">
         <div class="zbar" role="group" aria-label="Zoom"><button type="button" class="zb sq" data-z="out" aria-label="Zoom out">−</button><button type="button" class="zb sq" data-z="in" aria-label="Zoom in">+</button><button type="button" class="zb" data-z="waterside" aria-pressed="false">Waterside</button><button type="button" class="zb" data-z="eastlwr" aria-pressed="false">East LWR</button><button type="button" class="zb" data-z="soleta" aria-pressed="false">Soleta</button><button type="button" class="zb" data-z="all" aria-pressed="true">Whole area</button></div>
         <div class="scroller" id="scroller">
           <div class="map" id="map">
@@ -132,8 +146,10 @@ main{padding-block:16px 40px}
             <div class="home" style="left:77.5%;top:65.8%" aria-label="Soleta Golf Club"><b><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="#F2C14E"/></svg></b><span>Soleta</span></div>
           </div>
         </div>
-        <div class="hint">Drag the map to move around. Zoom in to see every neighborhood name.</div>
-        <div class="legend"><span><i style="border-style:dashed;background:#fff"></i>Planned</span><span><i style="background:linear-gradient(90deg,var(--blue) 50%,#fff 50%)"></i>Building</span><span><i style="background:var(--blue)"></i>Open</span><span><i style="border:0;border-radius:4px;width:18px;background:radial-gradient(#F59E0B,rgba(245,158,11,0))"></i>Heating up</span><span><i style="border:2px solid #fff;background:#0284C7"></i>Built 2020+</span><span><i style="border:2px solid #fff;background:#9333EA"></i>Spans 2020</span><span><i style="border:2px solid #fff;background:#9A3412"></i>Built before 2020</span><span>Areas, river and planned routes are approximate</span></div>
+        <div class="mleg" id="mleg" aria-label="Neighborhood ages"></div>
+        </div>
+        <div class="hint">Drag the map to move around. Tap an age in the key to show only those neighborhoods.</div>
+        <div class="legend"><span><i style="border-style:dashed;background:#fff"></i>Planned</span><span><i style="background:linear-gradient(90deg,var(--blue) 50%,#fff 50%)"></i>Building</span><span><i style="background:var(--blue)"></i>Open</span><span><i style="border:0;border-radius:4px;width:18px;background:radial-gradient(#F59E0B,rgba(245,158,11,0))"></i>Heating up</span><span>Areas, river and planned routes are approximate</span></div>
         <div class="yr">
           <div><div class="small mute">Showing</div><div class="big" id="yrBig">2026</div><div class="small mute" id="yrNote">Today</div></div>
           <div class="rng"><label for="yr" class="small mute">Drag to see what’s planned, building and open each year</label>
@@ -247,9 +263,10 @@ const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 const now = new Date(); const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 const THIS_YEAR = Math.min(2030, Math.max(2024, now.getFullYear()));
 const fmtD = (d) => { const [y, m, dd] = String(d).split('-'); return MON[+m - 1] + ' ' + (+dd); };
-const S = { data: JSON.parse($('#snap').textContent), year: THIS_YEAR, filter: 'all', sel: 'lwrse', zoom: 1 };
+const S = { data: JSON.parse($('#snap').textContent), year: THIS_YEAR, filter: 'all', sel: 'lwrse', zoom: 1, only: '' };
+const AGE_SHORT = { new: 'Built 2020+', mix: 'Spans 2020', old: 'Before 2020' };
 try { const f = localStorage.getItem('lwr.filter2'); if (f) S.filter = f; } catch (e) {}
-const FILTERS = [['all', 'All'], ['live', 'Places to live'], ['pre', 'Built before 2020'], ['new', 'Built 2020+'], ['road', 'Roads'], ['land', 'Land deals']];
+const FILTERS = [['all', 'All'], ['live', 'Places to live'], ['road', 'Roads'], ['land', 'Land deals']];
 if (!FILTERS.some((f) => f[0] === S.filter)) S.filter = 'all';
 
 const stageOf = (p, y) => {
@@ -263,10 +280,12 @@ const projects = () => (S.data.projects || []);
 const hoods = () => (S.data.neighborhoods || []);
 const everything = () => projects().concat(hoods());
 const feed = () => (S.data.feed || []).slice().sort((a, b) => String(b.d).localeCompare(String(a.d)));
-const shows = (p) => S.filter === 'all' || (S.filter === 'live' && (p.type === 'nb' || p.type === 'hood')) || (S.filter === 'fit' && p.type === 'nb' && p.fit === 'High') || (S.filter === 'pre' && p.type === 'nb' && ageOf(p) !== 'new') || (S.filter === 'new' && p.type === 'nb' && ageOf(p) !== 'old') || S.filter === p.type;
+const baseShows = (p) => S.filter === 'all' || (S.filter === 'live' && (p.type === 'nb' || p.type === 'hood')) || S.filter === p.type;
+const shows = (p) => baseShows(p) && (!S.only || (p.type === 'nb' ? ageOf(p) === S.only : p.type === 'hood'));
 
 function drawChips() {
   $('#chips').innerHTML = FILTERS.map(([id, l]) => `<button type="button" class="chip" data-f="${id}" aria-pressed="${S.filter === id}">${l}</button>`).join('');
+  const el = $('#mleg'); if (el) el.innerHTML = `<div class="items" role="group" aria-label="Show only">${[['new', '2020+'], ['mix', 'Spans 2020'], ['old', 'Pre-2020']].map(([k, l]) => `<button type="button" data-only="${k}" aria-pressed="${S.only === k}"><i style="background:${AGE[k][0]}"></i>${l}</button>`).join('')}</div>`;
 }
 function drawRoads() {
   for (const p of projects().filter((x) => x.road)) {
@@ -284,7 +303,7 @@ function drawRoads() {
 function pinHtml(p) {
   const sel = p.id === S.sel, pos = `left:${(+p.x || 0) / 10}%;top:${(+p.y || 0) / 6.4}%`;
   if (p.type === 'nb') {
-    const c = nbColor(p), showL = sel || S.zoom >= 2.2;
+    const c = nbColor(p), showL = sel || S.zoom >= 2.2 || !!S.only;
     return `<button type="button" class="pin nb${sel ? ' sel' : ''}" data-p="${esc(p.id)}" style="${pos}" aria-label="${esc(p.name)}, ${esc(AGE[ageOf(p)][1].toLowerCase())}"><span class="d" style="width:14px;height:14px;border-radius:50%;background:${c};border:2px solid #fff"></span>${showL ? `<span class="l">${esc(p.short || p.name)}</span>` : ''}</button>`;
   }
   const st = stageOf(p, S.year), c = COL[p.type] || COL.hood, size = p.type === 'road' ? 16 : 22;
@@ -327,11 +346,11 @@ function drawDetail() {
   const src = (p.sources || []).filter((s) => safeUrl(s[1]));
   const srcHtml = src.length ? `<div><p class="sub" style="margin-bottom:6px">Sources</p><div class="src">${src.map((s) => `<a href="${esc(safeUrl(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('')}</div></div>` : '';
   const web = p.web && safeUrl(p.web[1]) ? `<a class="weblink" href="${esc(safeUrl(p.web[1]))}" target="_blank" rel="noopener">${esc(p.web[0])} <span aria-hidden="true">↗</span></a>` : '';
-  const facts = `<div class="facts">${(p.facts || []).map((f) => `<div><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join('')}</div>`;
+  const facts = `<div class="facts">${(p.facts || []).map((f) => { const [v, ...r] = String(f[1]).split('; '); return `<div><small>${esc(f[0])}</small><b>${esc(v)}</b>${r.length ? `<small class="fx">${esc(r.join('; '))}</small>` : ''}</div>`; }).join('')}</div>`;
   if (p.type === 'nb') {
     const c = FIT[p.fit] || FIT.Low;
-    $('#detail').innerHTML = `<div class="row"><span class="kind" style="color:${COL.nb}">Neighborhood · ${esc(p.area)}</span><span class="stage" style="background:${nbColor(p)}22;color:#0F2233"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${nbColor(p)};margin-right:6px"></span>${esc(AGE[ageOf(p)][1])}</span></div>
-      <h2>${esc(p.name)}</h2><p>${esc(p.summary)}</p>
+    $('#detail').innerHTML = `<div class="row"><span class="kind" style="color:${COL.nb}">Neighborhood · ${esc(p.area)}</span></div>
+      <h2>${esc(p.name)}</h2><div class="badges"><span class="stage" style="background:${nbColor(p)}22;color:#0F2233"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${nbColor(p)};margin-right:6px"></span>${esc(AGE_SHORT[ageOf(p)])}</span></div><p>${esc(p.summary)}</p>
       <p class="small"><b>Watch:</b> ${esc(p.watch)}</p>
       ${web}
       ${facts}
@@ -458,7 +477,8 @@ function route() {
 window.addEventListener('hashchange', route);
 document.addEventListener('click', (e) => {
   const z = e.target.closest('[data-z]'); if (z) { const k = z.dataset.z; if (k === 'in') { setZoom(S.zoom * 1.5); markPreset(''); } else if (k === 'out') { setZoom(S.zoom / 1.5); markPreset(''); } else { const pr = PRESETS[k]; setZoom(pr[0], pr[1], pr[2]); markPreset(k); } return; }
-  const f = e.target.closest('[data-f]'); if (f) { S.filter = f.dataset.f; try { localStorage.setItem('lwr.filter2', S.filter); } catch (er) {} drawChips(); drawRoads(); drawPins(); return; }
+  const on = e.target.closest('[data-only]'); if (on) { S.only = S.only === on.dataset.only ? '' : on.dataset.only; if (S.only && (S.filter === 'road' || S.filter === 'land')) S.filter = 'live'; drawChips(); drawRoads(); drawPins(); return; }
+  const f = e.target.closest('[data-f]'); if (f) { S.filter = f.dataset.f; if (S.filter === 'road' || S.filter === 'land') S.only = ''; try { localStorage.setItem('lwr.filter2', S.filter); } catch (er) {} drawChips(); drawRoads(); drawPins(); return; }
   const p = e.target.closest('[data-p]'); if (p) { select(p.dataset.p, !!p.closest('.plist') || window.innerWidth < 1000); return; }
   const g = e.target.closest('[data-show]'); if (g) { if (S.filter !== 'all') { S.filter = 'all'; drawChips(); drawRoads(); } location.hash = 'map'; select(g.dataset.show, true); }
 });

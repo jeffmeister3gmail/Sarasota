@@ -187,7 +187,15 @@ main{padding-block:16px 40px}
   .hot li{display:flex;gap:12px;align-items:flex-start}
   .heat{flex:none;display:flex;gap:2px;margin-top:5px}.heat i{width:8px;height:16px;border-radius:2px;background:var(--line)}.heat i.on{background:#F59E0B}
   .hot b{display:block}.hot span{font-size:14px;color:var(--mute)}
-  .plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+  .nbf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.nbf select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23889' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--ink);border-radius:999px;padding:8px 28px 8px 12px;font-weight:600;font-size:13px;font-family:inherit;line-height:1.2;min-height:40px;cursor:pointer}
+.nbf select.on{background-color:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nbf .chip{min-height:40px;padding:8px 12px;font-size:13px}
+.nbcnt{font-size:13px;color:var(--mute);margin:0 0 6px;min-height:20px}.nbf select,.nbf .chip{flex:none}
+.nbcnt .clr{border:0;background:none;color:var(--blue);font-weight:600;font-size:13px;font-family:inherit;cursor:pointer;padding:6px 2px}
+.nbf select:focus-visible,.nbcnt .clr:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:600px){.nbf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px 6px;padding:0 20px}.nbf::-webkit-scrollbar{display:none}}
+.plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
   .plist button{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:left;border:0;background:none;padding:10px 8px;border-radius:10px;cursor:pointer;min-height:44px}
   .plist button:hover{background:var(--soft)}.plist em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
   </style>
@@ -195,7 +203,7 @@ main{padding-block:16px 40px}
     <div class="card pad"><h3>Where it’s heating up</h3><ul class="hot" id="hot"></ul></div>
     <div class="card pad"><h3>Projects</h3><ul class="plist" id="plist"></ul></div>
   </div>
-  <div class="card pad" style="margin-top:16px"><h3>Neighborhoods</h3><p class="small mute" style="margin:-6px 0 10px">Grouped by area. Miles are straight-line to Soleta Golf Club.</p><ul class="plist" id="nlist"></ul></div>
+  <div class="card pad" style="margin-top:16px"><h3>Neighborhoods</h3><p class="small mute" style="margin:-6px 0 10px">Miles are straight-line to Soleta Golf Club.</p><div class="nbf" id="nbf" role="group" aria-label="Filter neighborhoods"></div><p class="nbcnt" id="nbcnt" aria-live="polite"></p><ul class="plist" id="nlist"></ul></div>
 </section>
 
 <style>
@@ -264,7 +272,7 @@ const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 const now = new Date(); const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 const THIS_YEAR = Math.min(2030, Math.max(2024, now.getFullYear()));
 const fmtD = (d) => { const [y, m, dd] = String(d).split('-'); return MON[+m - 1] + ' ' + (+dd); };
-const S = { data: JSON.parse($('#snap').textContent), year: THIS_YEAR, filter: 'all', sel: 'lwrse', zoom: 1, only: '' };
+const S = { data: JSON.parse($('#snap').textContent), year: THIS_YEAR, filter: 'all', sel: 'lwrse', zoom: 1, only: '', nf: { fit: '', age: '', area: '', mi: '', price: '', water: false, sort: 'mi' } };
 const AGE_SHORT = { new: 'Mostly 2020+', old: 'Mostly pre-2020' };
 try { const f = localStorage.getItem('lwr.filter2'); if (f) S.filter = f; } catch (e) {}
 const FILTERS = [['all', 'All'], ['live', 'Places to live'], ['road', 'Roads'], ['land', 'Land deals']];
@@ -373,12 +381,53 @@ function drawDetail() {
     ${rel.length ? `<div><p class="sub" style="margin-bottom:6px">In the news</p><ul class="news">${rel.map((f) => `<li><time>${fmtD(f.d)}${f.d > today ? ' · upcoming' : ''}</time>${srcChip(f)}${esc(f.t)}</li>`).join('')}</ul></div>` : ''}
     ${srcHtml}`;
 }
+const lowPrice = (n) => { const s = String(((n.facts || []).find((f) => f[0] === 'Prices') || [])[1] || ''); const v = [...s.matchAll(/\$\s*([\d.,]+)\s*([KkMm])/g)].map((m) => parseFloat(m[1].replace(/,/g, '')) * (/m/i.test(m[2]) ? 1e6 : 1e3)); return v.length ? Math.min(...v) : null; };
+const onWater = (n) => !/^(no|limited)\b/i.test(String(((n.facts || []).find((f) => f[0] === 'Water') || [])[1] || 'no'));
+function nfPass(n) {
+  const F = S.nf;
+  if (F.fit === 'High' && n.fit !== 'High') return false;
+  if (F.fit === 'HM' && !['High', 'Medium'].includes(n.fit)) return false;
+  if (F.age && ageOf(n) !== F.age) return false;
+  if (F.area && n.area !== F.area) return false;
+  if (F.mi && !((n.miles || 99) <= +F.mi)) return false;
+  if (F.price) { const p = lowPrice(n); if (p == null || p > +F.price) return false; }
+  if (F.water && !onWater(n)) return false;
+  return true;
+}
+function drawNbFilters(total, shown) {
+  const F = S.nf, areas = [...new Set(hoods().map((n) => n.area))];
+  const sel = (k, label, opts) => `<select data-nf="${k}" aria-label="${label}" class="${F[k] ? 'on' : ''}">${opts.map(([v, l]) => `<option value="${v}"${String(F[k]) === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const any = F.fit || F.age || F.area || F.mi || F.price || F.water;
+  $('#nbf').innerHTML = [
+    
+    sel('age', 'Built', [['', 'Any age'], ['new', 'Mostly 2020+'], ['old', 'Mostly pre-2020']]),
+    sel('price', 'Starting price', [['', 'Any price'], ['800000', 'Starts ≤ $800K'], ['1500000', 'Starts ≤ $1.5M']]),
+    sel('mi', 'Distance to Soleta', [['', 'Any distance'], ['10', 'Within 10 mi'], ['15', 'Within 15 mi'], ['20', 'Within 20 mi']]),
+    sel('area', 'Area', [['', 'All areas'], ...areas.map((a) => [a, a])]),
+    `<button type="button" class="chip" data-nfw aria-pressed="${!!F.water}">On the water</button>`,
+    sel('sort', 'Sort', [['mi', 'Sort: closest'], ['price', 'Sort: lowest price'], ['name', 'Sort: A–Z']]).replace(' class="on"', ''),
+  ].join('');
+  $('#nbcnt').innerHTML = `${shown === total ? `Showing all ${total}` : `Showing ${shown} of ${total}`}${any ? ' · <button type="button" class="clr" data-nfc>Clear filters</button>' : ''}`;
+}
+function nbList() {
+  const all = hoods(), F = S.nf, ns = all.filter(nfPass);
+  const by = { fit: (a, b) => (typeof FIT_ORDER === 'object' ? (FIT_ORDER[a.fit] ?? 3) - (FIT_ORDER[b.fit] ?? 3) : 0) || (a.miles || 0) - (b.miles || 0), mi: (a, b) => (a.miles || 0) - (b.miles || 0), price: (a, b) => (lowPrice(a) ?? 9e9) - (lowPrice(b) ?? 9e9), name: (a, b) => a.name.localeCompare(b.name) };
+  ns.sort(by[F.sort] || by.mi);
+  drawNbFilters(all.length, ns.length);
+  return ns;
+}
+document.addEventListener('change', (e) => { const s = e.target.closest('[data-nf]'); if (!s) return; S.nf[s.dataset.nf] = s.value; try { localStorage.setItem('lwr.nf', JSON.stringify(S.nf)); } catch (_) {} drawLists(); });
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-nfw]')) { S.nf.water = !S.nf.water; } else if (e.target.closest('[data-nfc]')) { Object.assign(S.nf, { fit: '', age: '', area: '', mi: '', price: '', water: false }); } else return;
+  try { localStorage.setItem('lwr.nf', JSON.stringify(S.nf)); } catch (_) {} drawLists();
+});
+try { Object.assign(S.nf, JSON.parse(localStorage.getItem('lwr.nf') || '{}')); } catch (_) {}
 function drawLists() {
   const zs = (S.data.meta && S.data.meta.zones) || [];
   $('#hot').innerHTML = zs.slice().sort((a, b) => (b.lvl || 0) - (a.lvl || 0)).map((z) => `<li><span class="heat" aria-label="Heat ${+z.lvl || 0} of 3">${[1, 2, 3].map((i) => `<i class="${i <= z.lvl ? 'on' : ''}"></i>`).join('')}</span><div><b>${esc(z.name)}</b><span>${esc(z.why)}</span></div></li>`).join('');
   $('#plist').innerHTML = projects().map((p) => `<li><button type="button" data-p="${esc(p.id)}"><span>${esc(p.name)}</span><em>${esc(stageOf(p, S.year))}</em></button></li>`).join('');
-  const ns = hoods().slice().sort((a, b) => String(a.area).localeCompare(String(b.area)) || String(a.name).localeCompare(String(b.name)));
-  $('#nlist').innerHTML = ns.map((n) => `<li><button type="button" data-p="${esc(n.id)}"><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${nbColor(n)};margin-right:8px"></i>${esc(n.name)} <small class="mute">· ${esc(n.area)}</small></span><em>${esc((n.facts && n.facts[0] && n.facts[0][1]) || '')} · ${esc(n.miles)} mi</em></button></li>`).join('');
+  const ns = nbList();
+  $('#nlist').innerHTML = ns.map((n) => `<li><button type="button" data-p="${esc(n.id)}"><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${nbColor(n)};margin-right:8px"></i>${esc(n.name)} <small class="mute">· ${esc(n.area)}</small></span><em>${esc(String((n.facts && n.facts[0] && n.facts[0][1]) || '').split('; ')[0])} · ${esc(n.miles)} mi</em></button></li>`).join('');
 }
 const SRC = {
   county: ['County meeting', '#DBEAFE', '#1E3A8A', '<path d="M3 9h18M5 9v9M9 9v9M15 9v9M19 9v9M3 21h18M12 3l9 5H3z"/>'],

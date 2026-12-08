@@ -245,7 +245,7 @@ const COL = { hood: '#1D4E89', road: '#C2410C', land: '#7C3AED', nb: '#0F766E' }
 const KIND = { hood: 'New community', road: 'Road', land: 'Land deal', nb: 'Neighborhood' };
 const FIT = { High: '#0F766E', Medium: '#0F766E', Low: '#0F766E' };
 const FIT_ORDER = { High: 0, Medium: 1, Low: 2 };
-const AGE = { new: ['#0284C7', 'Built 2020 or later'], mix: ['#9333EA', 'Spans 2020 (older and newer homes)'], old: ['#9A3412', 'Built before 2020'] };
+const AGE = { new: ['#0284C7', 'Mostly built 2020 or later'], old: ['#9A3412', 'Mostly built before 2020'] };
 function ageOf(p) {
   if (p.era && AGE[p.era]) return p.era;
   const b = String(((p.facts || []).find((f) => f[0] === 'Built') || [])[1] || '');
@@ -255,7 +255,8 @@ function ageOf(p) {
   if (/now|coming|from/i.test(b) || end == null) end = 9999;
   if (start == null) start = /coming/i.test(b) ? 9999 : 2000;
   if (/pre-(\d{4})/i.test(b) && !/now|new/i.test(b)) end = +b.match(/pre-(\d{4})/i)[1] - 1;
-  return start >= 2020 ? 'new' : end < 2020 ? 'old' : 'mix';
+  if (start >= 2020) return 'new'; if (end < 2020) return 'old';
+  return start >= 2018 ? 'new' : 'old'; // spans 2020: started 2018+ means most homes are 2020 or later
 }
 const nbColor = (p) => AGE[ageOf(p)][0];
 const STAGE_C = { Planned: ['#EEF1F4', '#374151'], Building: ['#FDE8DC', '#7C2D12'], Open: ['#DCF3E4', '#14532D'], 'Land bought': ['#EEE7FD', '#5B21B6'], 'For sale': ['#EEE7FD', '#5B21B6'], 'Not yet': ['#EEF1F4', '#374151'] };
@@ -264,7 +265,7 @@ const now = new Date(); const today = now.getFullYear() + '-' + String(now.getMo
 const THIS_YEAR = Math.min(2030, Math.max(2024, now.getFullYear()));
 const fmtD = (d) => { const [y, m, dd] = String(d).split('-'); return MON[+m - 1] + ' ' + (+dd); };
 const S = { data: JSON.parse($('#snap').textContent), year: THIS_YEAR, filter: 'all', sel: 'lwrse', zoom: 1, only: '' };
-const AGE_SHORT = { new: 'Built 2020+', mix: 'Spans 2020', old: 'Before 2020' };
+const AGE_SHORT = { new: 'Mostly 2020+', old: 'Mostly pre-2020' };
 try { const f = localStorage.getItem('lwr.filter2'); if (f) S.filter = f; } catch (e) {}
 const FILTERS = [['all', 'All'], ['live', 'Places to live'], ['road', 'Roads'], ['land', 'Land deals']];
 if (!FILTERS.some((f) => f[0] === S.filter)) S.filter = 'all';
@@ -285,7 +286,7 @@ const shows = (p) => baseShows(p) && (!S.only || (p.type === 'nb' ? ageOf(p) ===
 
 function drawChips() {
   $('#chips').innerHTML = FILTERS.map(([id, l]) => `<button type="button" class="chip" data-f="${id}" aria-pressed="${S.filter === id}">${l}</button>`).join('');
-  const el = $('#mleg'); if (el) el.innerHTML = `<div class="items" role="group" aria-label="Show only">${[['new', '2020+'], ['mix', 'Spans 2020'], ['old', 'Pre-2020']].map(([k, l]) => `<button type="button" data-only="${k}" aria-pressed="${S.only === k}"><i style="background:${AGE[k][0]}"></i>${l}</button>`).join('')}</div>`;
+  const el = $('#mleg'); if (el) el.innerHTML = `<div class="items" role="group" aria-label="Show only">${[['new', '2020+'], ['old', 'Pre-2020']].map(([k, l]) => `<button type="button" data-only="${k}" aria-pressed="${S.only === k}"><i style="background:${AGE[k][0]}"></i>${l}</button>`).join('')}</div>`;
 }
 function drawRoads() {
   for (const p of projects().filter((x) => x.road)) {

@@ -59,6 +59,7 @@ main{padding-block:16px 40px}
 .zbar{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;align-items:center}
 .zb{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px;padding:0 12px;font-weight:700;font-size:14px;cursor:pointer}
 .zb.sq{font-size:18px;padding:0}
+.zb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pin.nb{transform:translate(-10px,-50%)}.pin.nb .l{font-weight:500;font-size:11px}
 .map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pin{position:absolute;display:flex;align-items:center;gap:5px;padding:4px;border:0;background:none;cursor:pointer;transform:translate(-13px,-50%);z-index:2}
@@ -84,7 +85,7 @@ main{padding-block:16px 40px}
     <div>
       <div class="card mapcard">
         <div class="chips" role="group" aria-label="Show" id="chips"></div>
-        <div class="zbar" role="group" aria-label="Zoom"><button type="button" class="zb sq" data-z="out" aria-label="Zoom out">−</button><button type="button" class="zb sq" data-z="in" aria-label="Zoom in">+</button><button type="button" class="zb" data-z="waterside">Waterside</button><button type="button" class="zb" data-z="eastlwr">East LWR</button><button type="button" class="zb" data-z="soleta">Soleta</button><button type="button" class="zb" data-z="all">Whole area</button></div>
+        <div class="zbar" role="group" aria-label="Zoom"><button type="button" class="zb sq" data-z="out" aria-label="Zoom out">−</button><button type="button" class="zb sq" data-z="in" aria-label="Zoom in">+</button><button type="button" class="zb" data-z="waterside" aria-pressed="false">Waterside</button><button type="button" class="zb" data-z="eastlwr" aria-pressed="false">East LWR</button><button type="button" class="zb" data-z="soleta" aria-pressed="false">Soleta</button><button type="button" class="zb" data-z="all" aria-pressed="true">Whole area</button></div>
         <div class="scroller" id="scroller">
           <div class="map" id="map">
             <svg viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true">
@@ -282,7 +283,7 @@ function drawRoads() {
 function pinHtml(p) {
   const sel = p.id === S.sel, pos = `left:${(+p.x || 0) / 10}%;top:${(+p.y || 0) / 6.4}%`;
   if (p.type === 'nb') {
-    const c = nbColor(p), showL = sel || S.zoom >= 2.5;
+    const c = nbColor(p), showL = sel || S.zoom >= 2.2;
     return `<button type="button" class="pin nb${sel ? ' sel' : ''}" data-p="${esc(p.id)}" style="${pos}" aria-label="${esc(p.name)}, ${esc(AGE[ageOf(p)][1].toLowerCase())}"><span class="d" style="width:14px;height:14px;border-radius:50%;background:${c};border:2px solid #fff"></span>${showL ? `<span class="l">${esc(p.short || p.name)}</span>` : ''}</button>`;
   }
   const st = stageOf(p, S.year), c = COL[p.type] || COL.hood, size = p.type === 'road' ? 16 : 22;
@@ -412,12 +413,13 @@ function setZoom(z, cx, cy) {
   if (cx == null) { cx = ((sc.scrollLeft + sc.clientWidth / 2) / m.offsetWidth) * 1000; cy = ((sc.scrollTop + sc.clientHeight / 2) / m.offsetHeight) * 640; }
   S.zoom = Math.min(5, Math.max(1, z)); sizeMap(); drawPins(); centerOn(cx, cy, false);
 }
+function markPreset(k) { S.preset = k || ''; document.querySelectorAll('.zb[data-z]').forEach((b) => { if (b.classList.contains('sq')) return; b.setAttribute('aria-pressed', String(b.dataset.z === S.preset)); }); }
 const PRESETS = { waterside: [3.4, 175, 350], eastlwr: [2.4, 300, 220], soleta: [2.4, 790, 440], all: [1, 500, 320] };
 function select(id, scroll) {
   S.sel = id; drawPins(); drawDetail();
   if (scroll) {
     const p = everything().find((x) => x.id === id);
-    if (p) { if (p.type === 'nb' && S.zoom < 2.5) setZoom(2.6, p.x, p.y); else centerOn(p.x, p.y, true); }
+    if (p) { if (p.type === 'nb' && S.zoom < 2.2) { setZoom(2.6, p.x, p.y); markPreset(''); } else centerOn(p.x, p.y, true); }
     if (window.innerWidth < 1000) $('#detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
@@ -429,7 +431,7 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 document.addEventListener('click', (e) => {
-  const z = e.target.closest('[data-z]'); if (z) { const k = z.dataset.z; if (k === 'in') setZoom(S.zoom * 1.5); else if (k === 'out') setZoom(S.zoom / 1.5); else { const pr = PRESETS[k]; setZoom(pr[0], pr[1], pr[2]); } return; }
+  const z = e.target.closest('[data-z]'); if (z) { const k = z.dataset.z; if (k === 'in') { setZoom(S.zoom * 1.5); markPreset(''); } else if (k === 'out') { setZoom(S.zoom / 1.5); markPreset(''); } else { const pr = PRESETS[k]; setZoom(pr[0], pr[1], pr[2]); markPreset(k); } return; }
   const f = e.target.closest('[data-f]'); if (f) { S.filter = f.dataset.f; try { localStorage.setItem('lwr.filter2', S.filter); } catch (er) {} drawChips(); drawRoads(); drawPins(); return; }
   const p = e.target.closest('[data-p]'); if (p) { select(p.dataset.p, !!p.closest('.plist') || window.innerWidth < 1000); return; }
   const g = e.target.closest('[data-show]'); if (g) { if (S.filter !== 'all') { S.filter = 'all'; drawChips(); drawRoads(); } location.hash = 'map'; select(g.dataset.show, true); }

@@ -30,7 +30,7 @@ DATA = ROOT / "data.json"
 INDEX = ROOT / "index.html"
 
 META_KEYS = ["updated", "weekOf", "headline", "know", "zones"]
-PRIVATE_ITEM_KEYS = set()  # the site uses every item field it is given
+PRIVATE_ITEM_KEYS = {"fit"}  # fit is scored against personal criteria; the site colors by age only
 
 PERSONAL = re.compile(
     r"\b(you|your(?! observer)|you['’]d|you['’]re|yours|jeff|in budget|"

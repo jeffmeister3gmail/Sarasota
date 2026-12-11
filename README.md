@@ -6,3 +6,7 @@ A map, weekly news and timeline of what is being built in Lakewood Ranch, Lakewo
 - `data.json` holds the projects, neighborhoods, news feed and heat zones. Update it to change what the site shows; `index.html` keeps a built-in copy as a fallback.
 
 Unofficial. Built from public records and news; map positions and planned routes are approximate.
+
+## Updates
+
+Scheduled Claude tasks (a daily same-day alert scan and a Saturday weekly brief) update the private Area Intel app, then publish here with `scripts/publish.py`: `build` turns the app's data into `data.json`, `check` flags any personal wording (budget, "your", names) that must be rewritten before it goes public, and `finalize` refreshes the fallback copy in `index.html`. Each run commits and pushes to `main`, and GitHub Pages serves the new version.

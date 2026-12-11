@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Publish the Area Intel app's data to the public site.
+
+The private Area Intel app (a claude.ai artifact) keeps four database
+documents: intel/meta, intel/projects, intel/neighborhoods, intel/feed.
+This script turns them into the public site's data.json and refreshes the
+fallback copy inside index.html.
+
+Usage (from the repo root):
+  python3 scripts/publish.py build DIR   # DIR holds meta.json, projects.json,
+                                          # neighborhoods.json, feed.json (the
+                                          # "data" object of each document)
+  python3 scripts/publish.py check        # lint data.json for personal wording
+  python3 scripts/publish.py finalize     # check, then copy data.json into
+                                          # index.html's <script id="snap">
+
+The public site must not carry anything personal: no budget, search
+criteria, buy triggers, smaller-home search, names, or wording addressed to
+the reader as a buyer ("your road to Soleta", "in budget"). `build` drops the
+private fields; `check` lists any personal wording left in the text so it can
+be rewritten in neutral terms before publishing.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data.json"
+INDEX = ROOT / "index.html"
+
+META_KEYS = ["updated", "weekOf", "headline", "know", "zones"]
+PRIVATE_ITEM_KEYS = set()  # the site uses every item field it is given
+
+PERSONAL = re.compile(
+    r"\b(you|your(?! observer)|you['’]d|you['’]re|yours|jeff|in budget|"
+    r"over budget|under budget|within budget|my budget|our budget)\b",
+    re.I,
+)
+
+
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    return d.get("data", d) if isinstance(d, dict) and "data" in d and len(d) <= 6 else d
+
+
+def build(src):
+    src = Path(src)
+    meta = load(src / "meta.json")
+    out = {
+        "meta": {k: meta[k] for k in META_KEYS if k in meta},
+        "projects": load(src / "projects.json")["items"],
+        "feed": load(src / "feed.json")["items"],
+        "neighborhoods": [
+            {k: v for k, v in it.items() if k not in PRIVATE_ITEM_KEYS}
+            for it in load(src / "neighborhoods.json")["items"]
+        ],
+    }
+    # Keep the newest 60 feed items, newest first.
+    out["feed"] = sorted(out["feed"], key=lambda i: i.get("d", ""), reverse=True)[:60]
+    DATA.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {DATA.name}: {len(out['projects'])} projects, "
+          f"{len(out['neighborhoods'])} neighborhoods, {len(out['feed'])} feed items")
+    return check()
+
+
+def walk(node, path=""):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from walk(v, f"{path}.{k}" if path else k)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            yield from walk(v, f"{path}[{i}]")
+    elif isinstance(node, str) and not node.startswith("http"):
+        yield path, node
+
+
+def check():
+    d = json.loads(DATA.read_text(encoding="utf-8"))
+    problems = []
+    for key in ("meta", "projects", "feed", "neighborhoods"):
+        if key not in d:
+            problems.append(f"missing top-level key: {key}")
+    for extra in set(d.get("meta", {})) - set(META_KEYS):
+        problems.append(f"private field in meta: {extra}")
+    for p, s in walk(d):
+        if PERSONAL.search(s):
+            problems.append(f"{p}: {s}")
+    for coll in ("projects", "neighborhoods"):
+        for it in d.get(coll, []):
+            for _, url in it.get("sources", []):
+                if not str(url).startswith("https://"):
+                    problems.append(f"{coll}/{it.get('id')}: non-https source {url}")
+            x, y = it.get("x"), it.get("y")
+            if not (isinstance(x, (int, float)) and isinstance(y, (int, float))
+                    and 0 <= x <= 1000 and 0 <= y <= 640):
+                problems.append(f"{coll}/{it.get('id')}: pin off the map ({x}, {y})")
+    if problems:
+        print("NOT READY — fix these in data.json (neutral, public wording):")
+        for line in problems:
+            print("  -", line)
+        return 1
+    print("check passed")
+    return 0
+
+
+def finalize():
+    if check():
+        return 1
+    d = json.loads(DATA.read_text(encoding="utf-8"))
+    html = INDEX.read_text(encoding="utf-8")
+    snap = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+    new, n = re.subn(
+        r'(<script type="application/json" id="snap">)(.*?)(</script>)',
+        lambda m: m.group(1) + snap + m.group(3), html, count=1, flags=re.S)
+    if n != 1:
+        print("could not find the snap block in index.html")
+        return 1
+    INDEX.write_text(new, encoding="utf-8")
+    print("index.html fallback copy refreshed")
+    return 0
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "build" and len(sys.argv) == 3:
+        sys.exit(build(sys.argv[2]))
+    if cmd == "check":
+        sys.exit(check())
+    if cmd == "finalize":
+        sys.exit(finalize())
+    print(__doc__)
+    sys.exit(2)

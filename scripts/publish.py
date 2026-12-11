@@ -13,6 +13,16 @@ Usage (from the repo root):
   python3 scripts/publish.py check        # lint data.json for personal wording
   python3 scripts/publish.py finalize     # check, then copy data.json into
                                           # index.html's <script id="snap">
+  python3 scripts/publish.py page APP.html  # rebuild index.html (and
+                                          # favicon.svg) from the app's page,
+                                          # saved with read_file; run before
+                                          # finalize
+
+The app's page marks its personal parts: everything between
+<!--private:start--> and <!--private:end--> is dropped, <!--public:...-->
+comments are unwrapped, and `const PUBLIC = false;` becomes true (which hides
+fit scores, the "When I'm ready" tab and loads data.json instead of the app's
+database). If the page fails the leak checks, index.html is left unchanged.
 
 The public site must not carry anything personal: no budget, search
 criteria, buy triggers, smaller-home search, names, or wording addressed to
@@ -122,12 +132,61 @@ def finalize():
     return 0
 
 
+DESCRIPTION = ('<meta name="description" content="What’s being built in Lakewood Ranch, '
+               'LWR Southeast and the Soleta / Myakka City corridor: a map, weekly news and timeline.">')
+PAGE_LEAKS = ["Mike Snyder", "Sunset Pines", "data:image/jpeg", "data:image/png", "private:start",
+              "private:end", 'id="v-ready"', "When I’m ready", "Your search", "Buy signals",
+              "up to $1.5M", "Fit = "]
+
+
+def page(app_path):
+    import base64
+    import urllib.parse
+    raw = Path(app_path).read_text(encoding="utf-8")
+    start = raw.find("<!DOCTYPE html>")
+    end = raw.find("</html>", start)
+    if start < 0 or end < 0:
+        print("could not find the page inside the downloaded file")
+        return 1
+    html = raw[start:end + len("</html>")] + "\n"
+    html = re.sub(r"<!--private:start-->.*?<!--private:end-->\n?", "", html, flags=re.S)
+    html = re.sub(r"<!--public:(.*?)-->", lambda m: m.group(1), html, flags=re.S)
+    html, n = re.subn(r"const PUBLIC = false;", "const PUBLIC = true;", html)
+    if n != 1:
+        print("the app page has no `const PUBLIC = false;` switch; not publishing the page")
+        return 1
+    m = re.search(r'<link rel="icon" type="image/svg\+xml" href="data:image/svg\+xml,([^"]+)">', html)
+    if m:
+        (ROOT / "favicon.svg").write_text(urllib.parse.unquote(m.group(1)) + "\n", encoding="utf-8")
+        html = html.replace(m.group(0), '<link rel="icon" type="image/svg+xml" href="favicon.svg">')
+    if "<meta name=\"description\"" not in html:
+        html = html.replace("</title>", "</title>\n" + DESCRIPTION, 1)
+    d = json.loads(DATA.read_text(encoding="utf-8"))
+    snap = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+    html, n = re.subn(r'(<script type="application/json" id="snap">)(.*?)(</script>)',
+                      lambda mm: mm.group(1) + snap + mm.group(3), html, count=1, flags=re.S)
+    if n != 1:
+        print("the app page has no snap block; not publishing the page")
+        return 1
+    leaks = [w for w in PAGE_LEAKS if w in html]
+    if leaks:
+        print("NOT PUBLISHED — personal content left in the page (add private markers in the app):")
+        for w in leaks:
+            print("  -", w)
+        return 1
+    INDEX.write_text(html, encoding="utf-8")
+    print("index.html rebuilt from the app page")
+    return 0
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "build" and len(sys.argv) == 3:
         sys.exit(build(sys.argv[2]))
     if cmd == "check":
         sys.exit(check())
+    if cmd == "page" and len(sys.argv) == 3:
+        sys.exit(page(sys.argv[2]))
     if cmd == "finalize":
         sys.exit(finalize())
     print(__doc__)

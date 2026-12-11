@@ -9,4 +9,4 @@ Unofficial. Built from public records and news; map positions and planned routes
 
 ## Updates
 
-Scheduled Claude tasks (a daily same-day alert scan and a Saturday weekly brief) update the private Area Intel app, then publish here with `scripts/publish.py`: `build` turns the app's data into `data.json`, `check` flags any personal wording (budget, "your", names) that must be rewritten before it goes public, and `finalize` refreshes the fallback copy in `index.html`. Each run commits and pushes to `main`, and GitHub Pages serves the new version.
+Scheduled Claude tasks (a daily same-day alert scan and a Saturday weekly brief) update the private Area Intel app, then publish here with `scripts/publish.py`: `page` rebuilds `index.html` and `favicon.svg` from the app's own page (dropping the parts marked private and switching it to read `data.json`), and `build` turns the app's data into `data.json`, `check` flags any personal wording (budget, "your", names) that must be rewritten before it goes public, and `finalize` refreshes the fallback copy in `index.html`. Each run commits and pushes to `main`, and GitHub Pages serves the new version.

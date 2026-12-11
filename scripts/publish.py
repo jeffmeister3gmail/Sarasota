@@ -20,7 +20,8 @@ Usage (from the repo root):
 
 The app's page marks its personal parts: everything between
 <!--private:start--> and <!--private:end--> is dropped, <!--public:...-->
-comments are unwrapped, and `const PUBLIC = false;` becomes true (which hides
+comments are unwrapped, data-public-label="X" replaces an element's title
+and aria-label with X, and `const PUBLIC = false;` becomes true (which hides
 fit scores, the "When I'm ready" tab and loads data.json instead of the app's
 database). If the page fails the leak checks, index.html is left unchanged.
 
@@ -134,7 +135,8 @@ def finalize():
 
 DESCRIPTION = ('<meta name="description" content="What’s being built in Lakewood Ranch, '
                'LWR Southeast and the Soleta / Myakka City corridor: a map, weekly news and timeline.">')
-PAGE_LEAKS = ["Mike Snyder", "Sunset Pines", "data:image/jpeg", "data:image/png", "private:start",
+# Mike Snyder's pin (photo and location) is public with his permission (Dec 11, 2026); his address is not.
+PAGE_LEAKS = ["Sunset Pines", "private:start",
               "private:end", 'id="v-ready"', "When I’m ready", "Your search", "Buy signals",
               "up to $1.5M", "Fit = "]
 
@@ -151,6 +153,13 @@ def page(app_path):
     html = raw[start:end + len("</html>")] + "\n"
     html = re.sub(r"<!--private:start-->.*?<!--private:end-->\n?", "", html, flags=re.S)
     html = re.sub(r"<!--public:(.*?)-->", lambda m: m.group(1), html, flags=re.S)
+    # An element with data-public-label="X" gets title and aria-label "X" on the site
+    # (e.g. a person's pin keeps the name but loses the home address).
+    def relabel(m):
+        tag, label = m.group(0), m.group(1)
+        tag = re.sub(r'\s(title|aria-label)="[^"]*"', lambda a: f' {a.group(1)}="{label}"', tag)
+        return re.sub(r'\sdata-public-label="[^"]*"', "", tag)
+    html = re.sub(r'<[^<>]*\sdata-public-label="([^"]*)"[^<>]*>', relabel, html)
     html, n = re.subn(r"const PUBLIC = false;", "const PUBLIC = true;", html)
     if n != 1:
         print("the app page has no `const PUBLIC = false;` switch; not publishing the page")

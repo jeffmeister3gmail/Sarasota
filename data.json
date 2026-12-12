@@ -1,60 +1,51 @@
 {
  "meta": {
-  "updated": "2026-12-08",
-  "weekOf": "Week of Dec 6, 2026",
-  "headline": "The east side is getting funded: LWR Southeast bonds moved, and a builder bought land on Soleta’s road.",
+  "updated": "2026-12-12",
+  "weekOf": "Week of Dec 13, 2026",
+  "headline": "A judge cut Manatee's impact fees, and Soleta started marketing its own 93 homesites.",
   "know": [
    {
-    "t": "LWR Southeast money is moving",
-    "d": "The district board advanced the 2026 bonds on Dec 4. That pays for roads and pipes, so 2027 villages look on track."
+    "t": "Impact fees reset",
+    "d": "A judge struck Manatee's higher impact fees. New homes cost builders about $10–17K less, so expect more incentives."
    },
    {
-    "t": "Land changed hands near Soleta",
-    "d": "M/I Homes bought 304 acres at SR 70 and Singletary. About 54 estate homes planned. Nothing filed yet."
+    "t": "Second homes pay more of the bill",
+    "d": "Amendment 3 starts Jan 1. It cuts taxes only for full-time homes, and Manatee is already cutting services."
    },
    {
-    "t": "Road money gets decided this week",
-    "d": "FDOT’s 5-year hearing is Dec 9 (comments by Dec 11). Manatee meets the same day on pausing unstarted projects."
+    "t": "Insurance is easing, with a catch",
+    "d": "Citizens' reinsurance costs fell; rate cuts are on its Jan 7 agenda. But it will require flood insurance from Jan 1."
    }
   ],
   "zones": [
    {
-    "x": 414,
-    "y": 356,
-    "r": 150,
     "lvl": 3,
     "name": "LWR Southeast",
-    "why": "Bonds approved, three roads under way, first villages in 2027."
+    "r": 150,
+    "why": "Fully zoned. 2027 bonds moving, Pulte's EverCreek announced, three roads under way.",
+    "x": 414,
+    "y": 356
    },
    {
-    "x": 790,
-    "y": 420,
-    "r": 130,
     "lvl": 2,
     "name": "Soleta and SR 70 east",
-    "why": "M/I land buy, Soleta homesites, 1,675 acres listed near TerraNova, Rangeland on draft maps."
+    "r": 130,
+    "why": "Soleta marketing 93 homesites, M/I land buy, 1,675 acres listed near TerraNova, Rangeland on draft maps.",
+    "x": 790,
+    "y": 420
    },
    {
-    "x": 185,
-    "y": 345,
-    "r": 100,
     "lvl": 1,
     "name": "Waterside",
-    "why": "Mostly built. Fruitville widening (2027–29) will help access."
+    "r": 100,
+    "why": "Mostly built. Fruitville widening (2027–29) will help access.",
+    "x": 185,
+    "y": 345
    }
   ]
  },
  "projects": [
   {
-   "id": "lwrse",
-   "type": "hood",
-   "name": "Lakewood Ranch Southeast",
-   "short": "LWR Southeast",
-   "x": 430,
-   "y": 330,
-   "start": 2025,
-   "open": 2027,
-   "summary": "Up to 5,000 homes between University Pkwy, Fruitville and Verna Rd. Roads and pipes are being paid for now. First villages open in 2027.",
    "facts": [
     [
      "Homes",
@@ -73,27 +64,35 @@
      "Board · Jan 8"
     ]
    ],
+   "id": "lwrse",
+   "name": "Lakewood Ranch Southeast",
+   "open": 2027,
+   "short": "LWR Southeast",
    "sources": [
     [
      "County approval (Your Observer)",
      "https://www.yourobserver.com/news/2025/jan/28/sarasota-county-approves-plan-for-huge-lakewood-ranch-expansion"
     ],
     [
-     "District agenda, Dec 4",
-     "https://lakewoodranchstewardship.com/wp-content/uploads/2026/11/lwr-12-4-26-agenda-web-1.pdf"
+     "District agenda, Dec 4 (final)",
+     "https://lakewoodranchstewardship.com/wp-content/uploads/2026/12/lwr-12-4-26-agenda-final-web-1.pdf"
+    ],
+    [
+     "Last rezones approved (WSLR)",
+     "https://wslr.org/going-against-recommendation-sarasota-county-commission-grants-lakewood-ranch-rezones/"
+    ],
+    [
+     "Pulte EverCreek (LakewoodRanch.com)",
+     "https://lakewoodranch.com/pulte-announces-evercreek-a-464-acre-residential-retreat-in-lakewood-ranch-defined-by-natural-landscapes-and-lakeside-living/"
     ]
-   ]
+   ],
+   "start": 2025,
+   "summary": "Up to 5,000 homes between University Pkwy, Fruitville and Verna Rd. Now fully zoned, and the 2027 bonds are moving. First villages open in 2027.",
+   "type": "hood",
+   "x": 430,
+   "y": 330
   },
   {
-   "id": "waterside",
-   "type": "hood",
-   "name": "Waterside",
-   "short": "Waterside village",
-   "x": 178,
-   "y": 298,
-   "start": 2017,
-   "open": 2021,
-   "summary": "Lakewood Ranch’s lake village: seven lakes, 20+ miles of shoreline and a town center on Kingfisher Lake.",
    "facts": [
     [
      "Homes",
@@ -112,23 +111,23 @@
      "Building out"
     ]
    ],
+   "id": "waterside",
+   "name": "Waterside",
+   "open": 2021,
+   "short": "Waterside village",
    "sources": [
     [
      "LakewoodRanch.com",
      "https://lakewoodranch.com"
     ]
-   ]
+   ],
+   "start": 2017,
+   "summary": "Lakewood Ranch’s lake village: seven lakes, 20+ miles of shoreline and a town center on Kingfisher Lake.",
+   "type": "hood",
+   "x": 178,
+   "y": 298
   },
   {
-   "id": "waterbury",
-   "type": "hood",
-   "name": "Waterbury Park",
-   "short": "Waterbury Park",
-   "x": 327,
-   "y": 221,
-   "start": 2025,
-   "open": 2025,
-   "summary": "Neal’s 21-home enclave off Bourneside Blvd in eastern Lakewood Ranch. New semi-custom homes.",
    "facts": [
     [
      "Homes",
@@ -147,27 +146,27 @@
      "Neal"
     ]
    ],
+   "id": "waterbury",
+   "name": "Waterbury Park",
+   "open": 2025,
+   "short": "Waterbury Park",
    "sources": [
     [
      "Village page",
      "https://lakewoodranch.com/our-villages/waterbury-park/"
     ]
    ],
+   "start": 2025,
+   "summary": "Neal’s 21-home enclave off Bourneside Blvd in eastern Lakewood Ranch. New homes from about $1.3M.",
+   "type": "hood",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/waterbury-park/"
-   ]
+   ],
+   "x": 327,
+   "y": 221
   },
   {
-   "id": "taylor",
-   "type": "hood",
-   "name": "Taylor Ranch",
-   "short": "Taylor Ranch",
-   "x": 404,
-   "y": 78,
-   "start": null,
-   "open": null,
-   "summary": "Approved in 2023 for up to 4,500 homes on 2,307 acres east of Bourneside. Area shown is approximate.",
    "facts": [
     [
      "Homes",
@@ -186,23 +185,23 @@
      "Not announced"
     ]
    ],
+   "id": "taylor",
+   "name": "Taylor Ranch",
+   "open": null,
+   "short": "Taylor Ranch",
    "sources": [
     [
      "Sarasota Magazine",
      "https://sarasotamagazine.com/home-and-real-estate/2023/03/lakewood-ranch-manatee-county-taylor-ranch"
     ]
-   ]
+   ],
+   "start": null,
+   "summary": "Approved in 2023 for up to 4,500 homes on 2,307 acres east of Bourneside. Area shown is approximate.",
+   "type": "hood",
+   "x": 404,
+   "y": 78
   },
   {
-   "id": "soleta",
-   "type": "hood",
-   "name": "Soleta Golf Club homes",
-   "short": "Soleta homes",
-   "x": 792,
-   "y": 440,
-   "start": 2025,
-   "open": 2026,
-   "summary": "93 homesites on 537 acres by the Myakka River, built by John Cannon and Anchor. Club membership required to live here.",
    "facts": [
     [
      "Homesites",
@@ -221,24 +220,28 @@
      "Singletary Rd"
     ]
    ],
+   "id": "soleta",
+   "name": "Soleta Golf Club homes",
+   "open": 2026,
+   "short": "Soleta homes",
    "sources": [
     [
      "Zillow listing",
      "https://www.zillow.com/homedetails/11149-Price-Ln-Myakka-City-FL-34251/450465400_zpid"
+    ],
+    [
+     "Soleta Golf Club",
+     "https://soletagolf.com/"
     ]
-   ]
+   ],
+   "start": 2025,
+   "summary": "93 homesites on 537 acres by the Myakka River, built by John Cannon and Anchor. The club's site now markets them as Soleta Residences.",
+   "type": "hood",
+   "x": 792,
+   "y": 440
   },
   {
-   "id": "mi",
-   "type": "land",
-   "name": "M/I Homes land buy",
-   "short": "M/I land buy",
-   "x": 803,
-   "y": 358,
-   "start": null,
-   "open": null,
    "bought": 2026,
-   "summary": "304-acre Montgomery Ranch at SR 70 and Singletary Rd, about $11M. Around 54 estate homes on 5-acre lots planned. Nothing filed yet.",
    "facts": [
     [
      "Acres",
@@ -257,24 +260,23 @@
      "Not yet"
     ]
    ],
+   "id": "mi",
+   "name": "M/I Homes land buy",
+   "open": null,
+   "short": "M/I land buy",
    "sources": [
     [
      "Business Observer",
      "https://www.businessobserverfl.com/news/2026/nov/30/homebuilder-buys-myakka-city-ranch/"
     ]
-   ]
+   ],
+   "start": null,
+   "summary": "304-acre Montgomery Ranch at SR 70 and Singletary Rd, about $11M. Around 54 estate homes on 5-acre lots planned. Nothing filed yet.",
+   "type": "land",
+   "x": 803,
+   "y": 358
   },
   {
-   "id": "sr70",
-   "type": "road",
-   "road": "sr70",
-   "name": "SR 70 widening",
-   "short": "SR 70",
-   "x": 274,
-   "y": 175,
-   "start": 2025,
-   "open": 2027,
-   "summary": "Lorraine Rd to Bourneside Blvd, with roundabouts at Uihlein, Del Webb and Bourneside. Main route from LWR to Soleta.",
    "facts": [
     [
      "Done",
@@ -293,24 +295,24 @@
      "FDOT"
     ]
    ],
+   "id": "sr70",
+   "name": "SR 70 widening",
+   "open": 2027,
+   "road": "sr70",
+   "short": "SR 70",
    "sources": [
     [
      "FDOT project page",
      "https://www.swflroads.com/project/414506-7"
     ]
-   ]
+   ],
+   "start": 2025,
+   "summary": "Lorraine Rd to Bourneside Blvd, with roundabouts at Uihlein, Del Webb and Bourneside. The main road to Soleta.",
+   "type": "road",
+   "x": 274,
+   "y": 175
   },
   {
-   "id": "uni",
-   "type": "road",
-   "road": "uni",
-   "name": "University Pkwy widening",
-   "short": "University Pkwy",
-   "x": 274,
-   "y": 264,
-   "start": 2026,
-   "open": 2027,
-   "summary": "Four lanes from Lorraine to Bourneside (2.8 miles), paid for by the developer to serve LWR Southeast.",
    "facts": [
     [
      "Length",
@@ -329,24 +331,24 @@
      "+110 days"
     ]
    ],
+   "id": "uni",
+   "name": "University Pkwy widening",
+   "open": 2027,
+   "road": "uni",
+   "short": "University Pkwy",
    "sources": [
     [
      "District agenda, Dec 4",
      "https://lakewoodranchstewardship.com/wp-content/uploads/2026/11/lwr-12-4-26-agenda-web-1.pdf"
     ]
-   ]
+   ],
+   "start": 2026,
+   "summary": "Four lanes from Lorraine to Bourneside (2.8 miles), paid for by the developer to serve LWR Southeast.",
+   "type": "road",
+   "x": 274,
+   "y": 264
   },
   {
-   "id": "brn",
-   "type": "road",
-   "road": "brn",
-   "name": "Bourneside Blvd extension",
-   "short": "Bourneside ext.",
-   "x": 375,
-   "y": 380,
-   "start": 2026,
-   "open": 2028,
-   "summary": "A 4.8-mile extension south to Fruitville Rd through LWR Southeast. Opening year is an estimate.",
    "facts": [
     [
      "Length",
@@ -365,24 +367,24 @@
      "~2028 (est.)"
     ]
    ],
+   "id": "brn",
+   "name": "Bourneside Blvd extension",
+   "open": 2028,
+   "road": "brn",
+   "short": "Bourneside ext.",
    "sources": [
     [
      "Sarasota News Leader",
      "https://sarasotanewsleader.com/2025/02/page/53/"
     ]
-   ]
+   ],
+   "start": 2026,
+   "summary": "A 4.8-mile extension south to Fruitville Rd through LWR Southeast. Opening year is an estimate.",
+   "type": "road",
+   "x": 375,
+   "y": 380
   },
   {
-   "id": "fru",
-   "type": "road",
-   "road": "fru",
-   "name": "Fruitville Rd widening",
-   "short": "Fruitville",
-   "x": 174,
-   "y": 431,
-   "start": 2027,
-   "open": 2029,
-   "summary": "Sarasota County widening from Debrecen to Lorraine. Better access to Waterside. Construction traffic until about 2029.",
    "facts": [
     [
      "Starts",
@@ -401,24 +403,24 @@
      "~2029"
     ]
    ],
+   "id": "fru",
+   "name": "Fruitville Rd widening",
+   "open": 2029,
+   "road": "fru",
+   "short": "Fruitville",
    "sources": [
     [
      "WUSF",
      "https://wusf.org/text/transportation/2026-11-15/sarasota-county-playing-catch-up-roads-what-is-planned"
     ]
-   ]
+   ],
+   "start": 2027,
+   "summary": "Sarasota County widening from Debrecen to Lorraine. Better access to Waterside. Construction traffic until about 2029.",
+   "type": "road",
+   "x": 174,
+   "y": 431
   },
   {
-   "id": "lor",
-   "type": "road",
-   "road": "lor",
-   "name": "Lorraine Rd extension",
-   "short": "Lorraine ext.",
-   "x": 244,
-   "y": 500,
-   "start": 2027,
-   "open": 2029,
-   "summary": "Lorraine Rd extended south from Fruitville toward Palmer Blvd. Construction starts winter 2027.",
    "facts": [
     [
      "Starts",
@@ -437,24 +439,24 @@
      "Sarasota Co."
     ]
    ],
+   "id": "lor",
+   "name": "Lorraine Rd extension",
+   "open": 2029,
+   "road": "lor",
+   "short": "Lorraine ext.",
    "sources": [
     [
      "WUSF",
      "https://wusf.org/text/transportation/2026-11-15/sarasota-county-playing-catch-up-roads-what-is-planned"
     ]
-   ]
+   ],
+   "start": 2027,
+   "summary": "Lorraine Rd extended south from Fruitville toward Palmer Blvd. Construction starts winter 2027.",
+   "type": "road",
+   "x": 244,
+   "y": 500
   },
   {
-   "id": "rang",
-   "type": "road",
-   "road": "rang",
-   "name": "Rangeland Pkwy extension",
-   "short": "Rangeland ext.",
-   "x": 600,
-   "y": 150,
-   "start": null,
-   "open": null,
-   "summary": "On Manatee’s draft plan maps as a future route into Myakka City. Not decided. Plan due May 2027.",
    "facts": [
     [
      "Status",
@@ -473,24 +475,24 @@
      "New route to Soleta"
     ]
    ],
+   "id": "rang",
+   "name": "Rangeland Pkwy extension",
+   "open": null,
+   "road": "rang",
+   "short": "Rangeland ext.",
    "sources": [
     [
      "Your Observer",
      "https://www.yourobserver.com/news/2026/nov/25/manatee-comp-plan-amendments-delayed/"
     ]
-   ]
+   ],
+   "start": null,
+   "summary": "On Manatee’s draft plan maps as a future route into Myakka City. Not decided. Plan due May 2027.",
+   "type": "road",
+   "x": 600,
+   "y": 150
   },
   {
-   "id": "myakkaranch",
-   "type": "land",
-   "name": "Myakka Ranch & Estates (for sale)",
-   "short": "1,675 acres for sale",
-   "x": 860,
-   "y": 520,
-   "start": null,
-   "open": null,
-   "sale": true,
-   "summary": "1,675 acres next to TerraNova, listed for sale. Zoning allows up to 335 homes on 5-acre lots. Location approximate.",
    "facts": [
     [
      "Acres",
@@ -509,130 +511,202 @@
      "Listed, not sold"
     ]
    ],
+   "id": "myakkaranch",
+   "name": "Myakka Ranch & Estates (for sale)",
+   "open": null,
+   "sale": true,
+   "short": "1,675 acres for sale",
    "sources": [
     [
      "LoopNet listing",
      "https://www.loopnet.com/Listing/35905-Clay-Gully-Rd-Myakka-City-FL/38925214"
     ]
-   ]
+   ],
+   "start": null,
+   "summary": "1,675 acres next to TerraNova, listed for sale. Zoning allows up to 335 homes on 5-acre lots. Location approximate.",
+   "type": "land",
+   "x": 860,
+   "y": 520
   }
  ],
  "feed": [
   {
    "d": "2027-02-04",
    "t": "Manatee Commission: Ivy Run hearing (131 homes)",
-   "w": "North of this area, but shows how this board treats east-county growth.",
-   "u": "https://www.yourobserver.com/news/2026/dec/02/proposal-east-manatee-raises-concerns/"
+   "u": "https://www.yourobserver.com/news/2026/dec/02/proposal-east-manatee-raises-concerns/",
+   "w": "North of Lakewood Ranch, but shows how this board treats east-county growth."
   },
   {
    "d": "2027-01-08",
-   "t": "Stewardship District board meets",
-   "w": "Watch LWR Southeast bond pricing: the money behind new villages.",
    "p": "lwrse",
-   "u": "https://lakewoodranchstewardship.com/meeting-schedule"
+   "t": "Stewardship District board meets",
+   "u": "https://lakewoodranchstewardship.com/meeting-schedule",
+   "w": "Watch LWR Southeast bond pricing: the money behind new villages."
+  },
+  {
+   "d": "2027-01-07",
+   "t": "Citizens board weighs rate decreases",
+   "w": "Lower wind rates would trim the biggest swing cost of a second home.",
+   "u": "https://www.insurancejournal.com/news/southeast/2026/12/10/895207.htm"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "Premier North aquatics and pickleball center opens on Rangeland Pkwy",
+   "w": "A big public amenity about 15–20 minutes from Soleta.",
+   "u": "https://www.yourobserver.com/news/2026/dec/12/athletics-aquatics-center-premier-north-opens/"
   },
   {
    "d": "2026-12-16",
    "t": "Manatee land use: 5-year capital plan update",
-   "w": "Shows which east-county road and drainage projects survive the cuts.",
-   "u": "https://www.mymanatee.org/connect/meetings-and-events/public-notices/meeting-details/december-16--2026---land-use-meeting"
+   "u": "https://www.mymanatee.org/connect/meetings-and-events/public-notices/meeting-details/december-16--2026---land-use-meeting",
+   "w": "Shows which east-county road and drainage projects survive the cuts."
   },
   {
    "d": "2026-12-15",
    "t": "Manatee Commission: short-term rental rules",
-   "w": "Matters for anyone renting a home short-term.",
-   "u": "https://www.mymanatee.org/connect/meetings-and-events/public-notices/meeting-details/december-15--2026---regular-meeting"
+   "u": "https://www.mymanatee.org/connect/meetings-and-events/public-notices/meeting-details/december-15--2026---regular-meeting",
+   "w": "Matters for owners who rent out their homes."
+  },
+  {
+   "d": "2026-12-15",
+   "t": "Sarasota Commission: Smith Farm / D.R. Horton settlement",
+   "w": "West of Lakewood Ranch. A read on dense building next to flood-control land.",
+   "u": "https://www.yourobserver.com/news/2026/dec/11/opinion-buy-smith-farm-flood-protection/"
+  },
+  {
+   "d": "2026-12-12",
+   "p": "soleta",
+   "big": true,
+   "t": "Soleta's site now markets 93 homesites as Soleta Residences",
+   "w": "The club's home program is now marketed publicly. No prices yet.",
+   "u": "https://soletagolf.com/"
   },
   {
    "d": "2026-12-10",
    "t": "Planning Commission: Hotel Tara, 405 rooms at SR 70 and I-75",
-   "w": "More services and traffic at the west end of the SR 70 corridor. Minor.",
-   "u": "https://www.mymanatee.org/connect/meetings-and-events/public-notices/meeting-details/december-10--2026---planning-commission"
+   "u": "https://www.mymanatee.org/connect/meetings-and-events/public-notices/meeting-details/december-10--2026---planning-commission",
+   "w": "More services and traffic at the west end of SR 70. Minor."
   },
   {
-   "d": "2026-12-09",
-   "t": "FDOT 5-year road budget hearing (comments by Dec 11)",
-   "w": "Where state money for SR 70, the main road to Soleta, gets locked in.",
-   "p": "sr70",
+   "d": "2026-12-10",
    "big": true,
-   "u": "https://www.fdot.gov/topics/fdot-work-program/district-1-wp-public-hearings"
+   "t": "Judge voids Manatee's impact-fee increase",
+   "w": "New homes cost builders $10–17K less: more incentives, more competition for resales.",
+   "u": "https://www.yourobserver.com/news/2026/dec/10/manatee-county-loses-impact-fee-lawsuit/"
+  },
+  {
+   "d": "2026-12-10",
+   "t": "Citizens reinsurance costs drop; rate cuts on Jan 7 agenda",
+   "w": "Wind insurance should keep easing in 2027.",
+   "u": "https://www.insurancejournal.com/news/southeast/2026/12/10/895207.htm"
+  },
+  {
+   "big": true,
+   "d": "2026-12-09",
+   "p": "sr70",
+   "t": "FDOT 5-year road budget hearing closed Dec 11",
+   "u": "https://www.fdot.gov/topics/fdot-work-program/district-1-wp-public-hearings",
+   "w": "Where state money for SR 70, the main road to Soleta, gets locked in."
   },
   {
    "d": "2026-12-09",
    "t": "Manatee special meeting: budget cuts after Amendment 3",
-   "w": "Unstarted projects may pause. The bigger exemption covers primary homes only.",
-   "u": "https://www.wusf.org/politics-issues/2026-11-21/manatee-commissioners-warn-of-significant-reductions-following-amendment-3-passage"
+   "u": "https://www.wusf.org/politics-issues/2026-11-21/manatee-commissioners-warn-of-significant-reductions-following-amendment-3-passage",
+   "w": "Unstarted projects may pause. The bigger exemption doesn’t cover a second home."
   },
   {
-   "d": "2026-12-04",
-   "t": "District board advances LWR Southeast bonds; University Pkwy +110 days",
-   "w": "Roads and pipes are funded, so 2027 openings look on track.",
-   "p": "lwrse",
+   "d": "2026-12-09",
+   "t": "Manatee lists Amendment 3 cuts; a bridge project cancelled",
+   "w": "A second home gets no new exemption while county services shrink.",
+   "u": "https://www.yourobserver.com/news/2026/dec/09/manatee-county-budget-cuts/"
+  },
+  {
    "big": true,
-   "u": "https://lakewoodranchstewardship.com/wp-content/uploads/2026/11/lwr-12-4-26-agenda-web-1.pdf"
+   "d": "2026-12-04",
+   "p": "lwrse",
+   "t": "District board advances LWR Southeast 2027 bonds; University Pkwy +110 days",
+   "u": "https://lakewoodranchstewardship.com/wp-content/uploads/2026/12/lwr-12-4-26-agenda-final-web-1.pdf",
+   "w": "Roads and pipes are funded, so 2027 openings look on track."
   },
   {
    "d": "2026-12-03",
-   "t": "SR 70: Bourneside closed at SR 70 for ~90 days",
-   "w": "Slower drive to Soleta this winter, faster by mid-2027.",
    "p": "sr70",
-   "u": "https://www.swflroads.com/project/414506-7"
+   "t": "SR 70: Bourneside closed at SR 70 for ~90 days",
+   "u": "https://www.swflroads.com/project/414506-7",
+   "w": "Slower drive to Soleta this winter, faster by mid-2027."
   },
   {
-   "d": "2026-11-30",
-   "t": "M/I Homes buys 304 acres at SR 70 and Singletary (~$11M)",
-   "w": "Possible estate homes minutes from Soleta. No approvals filed yet.",
-   "p": "mi",
+   "d": "2026-12-02",
+   "t": "Rangeland High on track to open August 2027",
+   "w": "Newest high school near east Lakewood Ranch. Supports resale demand.",
+   "u": "https://www.manateeschools.net/article/2853210"
+  },
+  {
+   "d": "2026-12-01",
+   "t": "Citizens to require flood insurance at renewal from Jan 1",
+   "w": "Citizens homeowners will need flood cover, even in zone X.",
+   "u": "https://www.wlrn.org/government-politics/2026-12-01/citizens-policyholders-will-also-have-to-get-private-flood-insurance"
+  },
+  {
    "big": true,
-   "u": "https://www.businessobserverfl.com/news/2026/nov/30/homebuilder-buys-myakka-city-ranch/"
+   "d": "2026-11-30",
+   "p": "mi",
+   "t": "M/I Homes buys 304 acres at SR 70 and Singletary (~$11M)",
+   "u": "https://www.businessobserverfl.com/news/2026/nov/30/homebuilder-buys-myakka-city-ranch/",
+   "w": "Possible estate homes minutes from Soleta. No approvals filed yet."
   },
   {
    "d": "2026-11-25",
-   "t": "Manatee delays comp plan to May 2027; Rangeland ext. on draft maps",
-   "w": "Would add a route toward Soleta and open land near it. Not decided.",
    "p": "rang",
-   "u": "https://www.yourobserver.com/news/2026/nov/25/manatee-comp-plan-amendments-delayed/"
+   "t": "Manatee delays comp plan to May 2027; Rangeland ext. on draft maps",
+   "u": "https://www.yourobserver.com/news/2026/nov/25/manatee-comp-plan-amendments-delayed/",
+   "w": "Would add a route toward Soleta and open land near it. Not decided."
   },
   {
    "d": "2026-11-17",
    "t": "Sarasota approves Palmer Ranch East; Myakka River land made a preservation priority",
-   "w": "Less building upstream of Soleta.",
-   "u": "https://sarasotanewsleader.com/no-appeal-of-judges-ruling-in-d-r-horton-case-county-commission-decides-on-3-2-vote-but-smith-properties-purchase-to-be-pursued/"
+   "u": "https://sarasotanewsleader.com/no-appeal-of-judges-ruling-in-d-r-horton-case-county-commission-decides-on-3-2-vote-but-smith-properties-purchase-to-be-pursued/",
+   "w": "Less building upstream of Soleta."
   },
   {
    "d": "2026-11-17",
    "t": "Taylor Morrison plans a third Esplanade: 333 homes in phase one",
-   "w": "New golf-community supply to compare.",
-   "u": "https://www.sarasotamagazine.com/home-and-real-estate/2026/11/lakewood-ranch-taylor-morrison-new-development-cammaray-esplanade"
+   "u": "https://www.sarasotamagazine.com/home-and-real-estate/2026/11/lakewood-ranch-taylor-morrison-new-development-cammaray-esplanade",
+   "w": "New golf-community supply to compare."
   },
   {
    "d": "2026-11-15",
-   "t": "Fruitville widening starts spring 2027; Lorraine extension winter 2027",
-   "w": "Better access to Waterside and LWR Southeast; construction until 2029.",
    "p": "fru",
-   "u": "https://wusf.org/text/transportation/2026-11-15/sarasota-county-playing-catch-up-roads-what-is-planned"
+   "t": "Fruitville widening starts spring 2027; Lorraine extension winter 2027",
+   "u": "https://wusf.org/text/transportation/2026-11-15/sarasota-county-playing-catch-up-roads-what-is-planned",
+   "w": "Better access to Waterside and LWR Southeast; construction until 2029."
+  },
+  {
+   "d": "2026-11-10",
+   "t": "Building Code 9th Edition starts Dec 31: flood elevations on plans",
+   "w": "Ask for the elevation certificate on any new build.",
+   "u": "https://www.gtlaw.com/ar/insights/2026/11/new-florida-building-code-edition-takes-effect-dec-31-2026-permitting-implications-and-key-changes"
   },
   {
    "d": "2026-11-06",
-   "t": "District board: Stillwater and The Reserve bonds; Rangeland engineering",
-   "w": "More new homes coming across Lakewood Ranch.",
    "p": "rang",
-   "u": "https://lakewoodranchstewardship.com/wp-content/uploads/2026/11/lwr-11-6-26-agenda-final-1.pdf"
+   "t": "District board: Stillwater and The Reserve bonds; Rangeland engineering",
+   "u": "https://lakewoodranchstewardship.com/wp-content/uploads/2026/11/lwr-11-6-26-agenda-final-1.pdf",
+   "w": "More new homes coming across Lakewood Ranch."
+  },
+  {
+   "d": "2026-09-23",
+   "p": "lwrse",
+   "big": true,
+   "t": "Sarasota approves last LWR Southeast rezones (up to 1,088 homes)",
+   "w": "LWR Southeast now reaches Old Miakka. Fruitville east stays two lanes.",
+   "u": "https://wslr.org/going-against-recommendation-sarasota-county-commission-grants-lakewood-ranch-rezones/"
   }
  ],
  "neighborhoods": [
   {
-   "id": "shoreview",
-   "type": "nb",
-   "name": "Shoreview",
-   "short": "Shoreview",
-   "area": "Waterside",
-   "x": 169,
-   "y": 326,
    "approx": false,
-   "miles": 13,
-   "summary": "Lakefront pool homes; flood zone X on recent sales.",
-   "watch": "Resale only; HOA ~$500/mo plus CDD.",
+   "area": "Waterside",
    "facts": [
     [
      "Prices",
@@ -651,25 +725,25 @@
      "Two big lakes"
     ]
    ],
+   "id": "shoreview",
+   "miles": 13,
+   "name": "Shoreview",
+   "short": "Shoreview",
    "sources": [
     [
      "Your Observer sales",
      "https://www.yourobserver.com/news/2025/mar/18/residential-real-estate-lakewood-ranch"
     ]
-   ]
+   ],
+   "summary": "Lakefront pool homes; flood zone X on recent sales.",
+   "type": "nb",
+   "watch": "Resale only; HOA ~$500/mo plus CDD.",
+   "x": 169,
+   "y": 326
   },
   {
-   "id": "lakehousecove",
-   "type": "nb",
-   "name": "Lakehouse Cove",
-   "short": "Lakehouse Cove",
-   "area": "Waterside",
-   "x": 191,
-   "y": 353,
    "approx": false,
-   "miles": 13,
-   "summary": "Largest Waterside neighborhood; activities director and resort pool.",
-   "watch": "Production homes on smaller lots in places.",
+   "area": "Waterside",
    "facts": [
     [
      "Prices",
@@ -688,29 +762,29 @@
      "Lake and preserve lots"
     ]
    ],
+   "id": "lakehousecove",
+   "miles": 13,
+   "name": "Lakehouse Cove",
+   "short": "Lakehouse Cove",
    "sources": [
     [
      "LWR village page",
      "https://lakewoodranch.com/our-villages/waterside-lakehouse-cove/"
     ]
    ],
+   "summary": "Large Waterside village; activities director and resort pool.",
+   "type": "nb",
+   "watch": "Production homes on smaller lots in places.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/waterside-lakehouse-cove/"
-   ]
+   ],
+   "x": 191,
+   "y": 353
   },
   {
-   "id": "wildblue",
-   "type": "nb",
-   "name": "Wild Blue",
-   "short": "Wild Blue",
-   "area": "Waterside",
-   "x": 197,
-   "y": 367,
    "approx": true,
-   "miles": 12,
-   "summary": "Waterside’s top tier; new 30,000 sq ft clubhouse.",
-   "watch": "Mostly priced above $1.5M.",
+   "area": "Waterside",
    "facts": [
     [
      "Prices",
@@ -729,29 +803,29 @@
      "Lakefront lots"
     ]
    ],
+   "id": "wildblue",
+   "miles": 12,
+   "name": "Wild Blue",
+   "short": "Wild Blue",
    "sources": [
     [
      "Stock Development",
      "https://www.stockdevelopment.com/projects/wild-blue-at-waterside"
     ]
    ],
+   "summary": "Waterside’s top tier; new 30,000 sq ft clubhouse.",
+   "type": "nb",
+   "watch": "Mostly over $1.5M.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/waterside-wild-blue/"
-   ]
+   ],
+   "x": 197,
+   "y": 367
   },
   {
-   "id": "shellstone",
-   "type": "nb",
-   "name": "Shellstone",
-   "short": "Shellstone",
-   "area": "Waterside",
-   "x": 226,
-   "y": 377,
    "approx": true,
-   "miles": 12,
-   "summary": "Newest Waterside village; new-build incentives seen ($30K).",
-   "watch": "Closest to Fruitville construction (2027–29).",
+   "area": "Waterside",
    "facts": [
     [
      "Prices",
@@ -770,29 +844,29 @@
      "Some lake lots"
     ]
    ],
+   "id": "shellstone",
+   "miles": 12,
+   "name": "Shellstone",
+   "short": "Shellstone",
    "sources": [
     [
      "LWR village page",
      "https://lakewoodranch.com/our-villages/shellstone-at-waterside/"
     ]
    ],
+   "summary": "Newest Waterside village; new-build incentives seen ($30K).",
+   "type": "nb",
+   "watch": "Closest to Fruitville construction (2027–29).",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/shellstone-at-waterside/"
-   ]
+   ],
+   "x": 226,
+   "y": 377
   },
   {
-   "id": "bungalow",
-   "type": "nb",
-   "name": "Bungalow Walk",
-   "short": "Bungalow Walk",
-   "area": "Waterside",
-   "x": 217,
-   "y": 315,
    "approx": true,
-   "miles": 12,
-   "summary": "Cheapest single-family in Waterside.",
-   "watch": "Small homes, few pools; HOA $190/mo.",
+   "area": "Waterside",
    "facts": [
     [
      "Prices",
@@ -811,29 +885,29 @@
      "Limited"
     ]
    ],
+   "id": "bungalow",
+   "miles": 12,
+   "name": "Bungalow Walk",
+   "short": "Bungalow Walk",
    "sources": [
     [
      "LWR village page",
      "https://lakewoodranch.com/our-villages/waterside-bungalow-walk"
     ]
    ],
+   "summary": "Cheapest single-family in Waterside.",
+   "type": "nb",
+   "watch": "Small homes, few pools; HOA $190/mo.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/waterside-bungalow-walk"
-   ]
+   ],
+   "x": 217,
+   "y": 315
   },
   {
-   "id": "kingfisher",
-   "type": "nb",
-   "name": "Kingfisher Estates",
-   "short": "Kingfisher Est.",
-   "area": "Waterside",
-   "x": 166,
-   "y": 356,
    "approx": true,
-   "miles": 13,
-   "summary": "Walk to Waterside Place.",
-   "watch": "Luxury custom homesites.",
+   "area": "Waterside",
    "facts": [
     [
      "Prices",
@@ -852,33 +926,33 @@
      "On Kingfisher Lake"
     ]
    ],
+   "id": "kingfisher",
+   "miles": 13,
+   "name": "Kingfisher Estates",
+   "short": "Kingfisher Est.",
    "sources": [
     [
      "LWR village page",
      "https://lakewoodranch.com/our-villages/waterside-kingfisher-estates/"
     ]
    ],
+   "summary": "Walk to Waterside Place.",
+   "type": "nb",
+   "watch": "Mostly high-end prices.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/waterside-kingfisher-estates/"
-   ]
+   ],
+   "x": 166,
+   "y": 356
   },
   {
-   "id": "emerald",
-   "type": "nb",
-   "name": "Emerald Landing",
-   "short": "Emerald Landing",
-   "area": "Waterside",
-   "x": 134,
-   "y": 342,
    "approx": false,
-   "miles": 14,
-   "summary": "Boat taxi to Waterside Place.",
-   "watch": "Mostly townhomes; few pool homes.",
+   "area": "Waterside",
    "facts": [
     [
      "Prices",
-     "Towns $530K; homes $600Ks"
+     "Towns $500K–$570K; homes $730K–$835K"
     ],
     [
      "Built",
@@ -893,29 +967,33 @@
      "Water taxi dock"
     ]
    ],
+   "id": "emerald",
+   "miles": 14,
+   "name": "Emerald Landing",
+   "short": "Emerald Landing",
    "sources": [
     [
      "LWR village page",
      "https://lakewoodranch.com/our-villages/waterside-emerald-landing/"
+    ],
+    [
+     "Your Observer top sales, Dec 8",
+     "https://www.yourobserver.com/news/2026/dec/08/residential-real-estate-lakewood-ranch/"
     ]
    ],
+   "summary": "Boat taxi to Waterside Place.",
+   "type": "nb",
+   "watch": "Mostly townhomes; few pool homes.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/waterside-emerald-landing/"
-   ]
+   ],
+   "x": 134,
+   "y": 342
   },
   {
-   "id": "nautique",
-   "type": "nb",
-   "name": "Nautique",
-   "short": "Nautique",
-   "area": "Waterside",
-   "x": 131,
-   "y": 325,
    "approx": true,
-   "miles": 14,
-   "summary": "Lake views next to Waterside Place.",
-   "watch": "Townhomes only.",
+   "area": "Waterside",
    "facts": [
     [
      "Prices",
@@ -934,29 +1012,29 @@
      "Kingfisher Lake"
     ]
    ],
+   "id": "nautique",
+   "miles": 14,
+   "name": "Nautique",
+   "short": "Nautique",
    "sources": [
     [
      "LWR village page",
      "https://lakewoodranch.com/our-villages/waterside-nautique"
     ]
    ],
+   "summary": "Lake views next to Waterside Place.",
+   "type": "nb",
+   "watch": "Townhomes only.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/waterside-nautique"
-   ]
+   ],
+   "x": 131,
+   "y": 325
   },
   {
-   "id": "avanti",
-   "type": "nb",
-   "name": "Avanti",
-   "short": "Avanti",
+   "approx": false,
    "area": "Waterside",
-   "x": 120,
-   "y": 379,
-   "approx": true,
-   "miles": 14,
-   "summary": "Entry price into Waterside.",
-   "watch": "Townhomes and small homes.",
    "facts": [
     [
      "Prices",
@@ -975,29 +1053,33 @@
      "Some water views"
     ]
    ],
+   "id": "avanti",
+   "miles": 15,
+   "name": "Avanti",
+   "short": "Avanti",
    "sources": [
     [
      "LWR village page",
      "https://lakewoodranch.com/our-villages/waterside-avanti"
+    ],
+    [
+     "Census geocoder: 6391 Waterstone Pl",
+     "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=6391%20Waterstone%20Pl%2C%20Sarasota%2C%20FL%2034240&benchmark=Public_AR_Current&format=json"
     ]
    ],
+   "summary": "Entry price into Waterside.",
+   "type": "nb",
+   "watch": "Townhomes and small homes. No community pool of its own.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/waterside-avanti"
-   ]
+   ],
+   "x": 82,
+   "y": 359
   },
   {
-   "id": "alcove",
-   "type": "nb",
-   "name": "The Alcove",
-   "short": "The Alcove",
-   "area": "Waterside",
-   "x": 103,
-   "y": 342,
    "approx": false,
-   "miles": 15,
-   "summary": "Lakeside Neal Signature homes.",
-   "watch": "Few homes; often sold out.",
+   "area": "Waterside",
    "facts": [
     [
      "Prices",
@@ -1016,29 +1098,29 @@
      "Blue Heron Lake"
     ]
    ],
+   "id": "alcove",
+   "miles": 15,
+   "name": "The Alcove",
+   "short": "The Alcove",
    "sources": [
     [
      "Neal Signature (NewHomeSource)",
      "https://www.newhomesource.com/plan/neal-signature-homes-sarasota-fl-34240/2435631"
     ]
    ],
+   "summary": "Lakeside Neal Signature homes.",
+   "type": "nb",
+   "watch": "Few homes; often sold out.",
    "web": [
     "Builder plans and homes",
     "https://www.newhomesource.com/plan/neal-signature-homes-sarasota-fl-34240/2435631"
-   ]
+   ],
+   "x": 103,
+   "y": 342
   },
   {
-   "id": "windward",
-   "type": "nb",
-   "name": "Windward",
-   "short": "Windward",
-   "area": "Fruitville side",
-   "x": 234,
-   "y": 397,
    "approx": false,
-   "miles": 12,
-   "summary": "Gated, new, near I-75 and Fruitville.",
-   "watch": "Production builder; Fruitville roadwork nearby.",
+   "area": "Fruitville side",
    "facts": [
     [
      "Prices",
@@ -1057,29 +1139,29 @@
      "Community lakes"
     ]
    ],
+   "id": "windward",
+   "miles": 12,
+   "name": "Windward",
+   "short": "Windward",
    "sources": [
     [
      "NewHomeSource",
      "https://www.newhomesource.com/community/fl/sarasota/windward-by-neal-communities/146786"
     ]
    ],
+   "summary": "Gated, new, near I-75 and Fruitville.",
+   "type": "nb",
+   "watch": "Production builder; Fruitville roadwork nearby.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/windward/"
-   ]
+   ],
+   "x": 234,
+   "y": 397
   },
   {
-   "id": "monterey",
-   "type": "nb",
-   "name": "Monterey",
-   "short": "Monterey",
-   "area": "Fruitville corridor",
-   "x": 405,
-   "y": 408,
    "approx": false,
-   "miles": 8,
-   "summary": "Toll Brothers pool homes off Fruitville, about 7 miles east of I-75; amenities due fall 2027.",
-   "watch": "Amenity center not built yet; LWR Southeast construction all around it.",
+   "area": "Fruitville corridor",
    "facts": [
     [
      "Prices",
@@ -1098,29 +1180,29 @@
      "Ponds and lakes"
     ]
    ],
+   "id": "monterey",
+   "miles": 8,
+   "name": "Monterey",
+   "short": "Monterey",
    "sources": [
     [
      "Toll Brothers",
      "https://www.tollbrothers.com/luxury-homes-for-sale/Florida/Monterey-at-Lakewood-Ranch"
     ]
    ],
+   "summary": "Toll Brothers pool homes, off Fruitville about 7 miles east of I-75; amenities due fall 2027.",
+   "type": "nb",
+   "watch": "Amenity center not built yet; LWR Southeast construction all around it.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/monterey-at-lakewood-ranch"
-   ]
+   ],
+   "x": 405,
+   "y": 408
   },
   {
-   "id": "isles",
-   "type": "nb",
-   "name": "The Isles",
-   "short": "The Isles",
-   "area": "East LWR",
-   "x": 310,
-   "y": 260,
    "approx": false,
-   "miles": 11,
-   "summary": "New Toll pool homes on the east side of LWR.",
-   "watch": "Next to years of LWR Southeast building.",
+   "area": "East LWR",
    "facts": [
     [
      "Prices",
@@ -1139,33 +1221,33 @@
      "Lake and preserve views"
     ]
    ],
+   "id": "isles",
+   "miles": 11,
+   "name": "The Isles",
+   "short": "The Isles",
    "sources": [
     [
      "LWR village page",
      "https://lakewoodranch.com/our-villages/the-isles/"
     ]
    ],
+   "summary": "New Toll pool homes, on the Soleta side of LWR.",
+   "type": "nb",
+   "watch": "Next to years of LWR Southeast building.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/the-isles/"
-   ]
+   ],
+   "x": 310,
+   "y": 260
   },
   {
-   "id": "lakeclub",
-   "type": "nb",
-   "name": "The Lake Club",
-   "short": "The Lake Club",
+   "approx": false,
    "area": "East LWR",
-   "x": 248,
-   "y": 248,
-   "approx": true,
-   "miles": 12,
-   "summary": "LWR’s luxury enclave with its own clubhouse.",
-   "watch": "Median sale ~$2.6M.",
    "facts": [
     [
      "Prices",
-     "$1.7M–$5.5M listings"
+     "$1.45M–$5.5M listings"
     ],
     [
      "Built",
@@ -1180,25 +1262,29 @@
      "Big lakes"
     ]
    ],
+   "id": "lakeclub",
+   "miles": 12,
+   "name": "The Lake Club",
+   "short": "The Lake Club",
    "sources": [
     [
      "Bex Realty",
      "https://www.bexrealty.com/real-estate/Lakewood-Ranch/The-Lake-Club/"
+    ],
+    [
+     "Census geocoder: 7908 Matera Ct",
+     "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=7908%20Matera%20Ct%2C%20Bradenton%2C%20FL%2034202&benchmark=Public_AR_Current&format=json"
     ]
-   ]
+   ],
+   "summary": "LWR’s luxury enclave with its own clubhouse.",
+   "type": "nb",
+   "watch": "Median sale ~$2.6M; one pool home listed at $1.45M.",
+   "x": 244,
+   "y": 231
   },
   {
-   "id": "cceast",
-   "type": "nb",
-   "name": "Country Club East",
-   "short": "CC East",
-   "area": "East LWR",
-   "x": 252,
-   "y": 193,
    "approx": false,
-   "miles": 12,
-   "summary": "Golf optional; many pool homes.",
-   "watch": "Some homes pre-2010; check age.",
+   "area": "East LWR",
    "facts": [
     [
      "Prices",
@@ -1217,25 +1303,25 @@
      "Lake and golf views"
     ]
    ],
+   "id": "cceast",
+   "miles": 12,
+   "name": "Country Club East",
+   "short": "CC East",
    "sources": [
     [
      "Bex Realty",
      "https://www.bexrealty.com/real-estate/Lakewood-Ranch/Country-Club-East/"
     ]
-   ]
+   ],
+   "summary": "Golf optional; many pool homes.",
+   "type": "nb",
+   "watch": "Some homes pre-2010; check age.",
+   "x": 252,
+   "y": 193
   },
   {
-   "id": "polorun",
-   "type": "nb",
-   "name": "Polo Run",
-   "short": "Polo Run",
-   "area": "East LWR",
-   "x": 321,
-   "y": 162,
    "approx": false,
-   "miles": 11,
-   "summary": "Gated; average sale ~$708K.",
-   "watch": "Smaller lots; check pool/spa.",
+   "area": "East LWR",
    "facts": [
     [
      "Prices",
@@ -1254,25 +1340,25 @@
      "Some lake lots"
     ]
    ],
+   "id": "polorun",
+   "miles": 11,
+   "name": "Polo Run",
+   "short": "Polo Run",
    "sources": [
     [
      "ZFC",
      "https://www.zfc.com/real-estate/Lakewood-Ranch/Polo-Run"
     ]
-   ]
+   ],
+   "summary": "Gated; average sale ~$708K.",
+   "type": "nb",
+   "watch": "Smaller lots; check pool/spa.",
+   "x": 321,
+   "y": 162
   },
   {
-   "id": "sapphire",
-   "type": "nb",
-   "name": "Sapphire Point",
-   "short": "Sapphire Pt",
-   "area": "East LWR",
-   "x": 268,
-   "y": 118,
    "approx": false,
-   "miles": 13,
-   "summary": "Gated Pulte; average sale ~$699K.",
-   "watch": "North of SR 70; longer drive.",
+   "area": "East LWR",
    "facts": [
     [
      "Prices",
@@ -1291,33 +1377,33 @@
      "Some water views"
     ]
    ],
+   "id": "sapphire",
+   "miles": 13,
+   "name": "Sapphire Point",
+   "short": "Sapphire Pt",
    "sources": [
     [
      "Bex Realty",
      "https://www.bexrealty.com/real-estate/Lakewood-Ranch/Sapphire-Point/"
     ]
    ],
+   "summary": "Gated Pulte; average sale ~$699K.",
+   "type": "nb",
+   "watch": "North of SR 70; longer drive.",
    "web": [
     "Village page",
     "https://lakewoodranch.com/our-villages/sapphire-point/"
-   ]
+   ],
+   "x": 268,
+   "y": 118
   },
   {
-   "id": "lnational",
-   "type": "nb",
-   "name": "Lakewood National",
-   "short": "Lakewood Natl",
-   "area": "East LWR",
-   "x": 312,
-   "y": 107,
    "approx": false,
-   "miles": 12,
-   "summary": "Two Arnold Palmer courses.",
-   "watch": "Mix of sizes and prices.",
+   "area": "East LWR",
    "facts": [
     [
      "Prices",
-     "Mostly under $800K"
+     "Condos ~$290K; pool homes to ~$1.2M"
     ],
     [
      "Built",
@@ -1332,25 +1418,25 @@
      "Lake and golf views"
     ]
    ],
+   "id": "lnational",
+   "miles": 12,
+   "name": "Lakewood National",
+   "short": "Lakewood Natl",
    "sources": [
     [
      "Troon",
      "https://troon.com/course/lakewood-national-golf-club"
     ]
-   ]
+   ],
+   "summary": "Two Arnold Palmer courses.",
+   "type": "nb",
+   "watch": "Pool-and-spa homes ~$985K–$1.2M. Recent sales came in ~$100K under list.",
+   "x": 312,
+   "y": 107
   },
   {
-   "id": "stillwater",
-   "type": "nb",
-   "name": "Stillwater",
-   "short": "Stillwater",
-   "area": "East LWR",
-   "x": 325,
-   "y": 203,
    "approx": true,
-   "miles": 11,
-   "summary": "Gated Lennar, off Bourneside near Waterbury.",
-   "watch": "Small low-maintenance homes.",
+   "area": "East LWR",
    "facts": [
     [
      "Prices",
@@ -1369,29 +1455,29 @@
      "Preserve views"
     ]
    ],
+   "id": "stillwater",
+   "miles": 11,
+   "name": "Stillwater",
+   "short": "Stillwater",
    "sources": [
     [
      "LWR village page",
      "https://lakewoodranch.com/our-villages/stillwater/"
     ]
    ],
+   "summary": "Gated Lennar, off Bourneside near Waterbury.",
+   "type": "nb",
+   "watch": "Small low-maintenance homes.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/stillwater/"
-   ]
+   ],
+   "x": 325,
+   "y": 203
   },
   {
-   "id": "starfarms",
-   "type": "nb",
-   "name": "Star Farms",
-   "short": "Star Farms",
-   "area": "North LWR",
-   "x": 292,
-   "y": 9,
    "approx": false,
-   "miles": 14,
-   "summary": "Mix of builders; custom lakefront options.",
-   "watch": "Far north of SR 70; production density.",
+   "area": "North LWR",
    "facts": [
     [
      "Prices",
@@ -1410,29 +1496,29 @@
      "Lakes"
     ]
    ],
+   "id": "starfarms",
+   "miles": 14,
+   "name": "Star Farms",
+   "short": "Star Farms",
    "sources": [
     [
      "Bex Realty",
      "https://www.bexrealty.com/real-estate/Lakewood-Ranch/Star-Farms/"
     ]
    ],
+   "summary": "Mix of builders; custom lakefront options.",
+   "type": "nb",
+   "watch": "Far north of SR 70; production density.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/star-farms/"
-   ]
+   ],
+   "x": 292,
+   "y": 9
   },
   {
-   "id": "sweetwater",
-   "type": "nb",
-   "name": "Sweetwater",
-   "short": "Sweetwater",
-   "area": "North LWR",
-   "x": 287,
-   "y": 48,
    "approx": false,
-   "miles": 13,
-   "summary": "Value pricing.",
-   "watch": "Small homes; far from Soleta.",
+   "area": "North LWR",
    "facts": [
     [
      "Prices",
@@ -1451,29 +1537,29 @@
      "Some waterfront lots"
     ]
    ],
+   "id": "sweetwater",
+   "miles": 13,
+   "name": "Sweetwater",
+   "short": "Sweetwater",
    "sources": [
     [
      "M/I Homes",
      "https://www.mihomes.com/new-homes/florida/sarasota-metro/lakewood-ranch/sweetwater-at-lakewood-ranch"
     ]
    ],
+   "summary": "Value pricing.",
+   "type": "nb",
+   "watch": "Small homes; far from Soleta.",
    "web": [
     "Builder site with homes for sale",
     "https://www.mihomes.com/new-homes/florida/sarasota-metro/lakewood-ranch/sweetwater-at-lakewood-ranch"
-   ]
+   ],
+   "x": 287,
+   "y": 48
   },
   {
-   "id": "esplanade",
-   "type": "nb",
-   "name": "Esplanade Golf & CC",
-   "short": "Esplanade",
-   "area": "North LWR",
-   "x": 162,
-   "y": 53,
    "approx": false,
-   "miles": 15,
-   "summary": "Taylor Morrison golf club; many pool homes.",
-   "watch": "Farthest LWR option from Soleta.",
+   "area": "North LWR",
    "facts": [
     [
      "Prices",
@@ -1492,25 +1578,25 @@
      "Lake and golf views"
     ]
    ],
+   "id": "esplanade",
+   "miles": 15,
+   "name": "Esplanade Golf & CC",
+   "short": "Esplanade",
    "sources": [
     [
      "GolfNow",
      "https://www.golfnow.com/courses/-2077-esplanade-lakewood-ranch-details"
     ]
-   ]
+   ],
+   "summary": "Taylor Morrison golf club; many pool homes.",
+   "type": "nb",
+   "watch": "Farthest LWR option from Soleta.",
+   "x": 162,
+   "y": 53
   },
   {
-   "id": "panther",
-   "type": "nb",
-   "name": "Panther Ridge",
-   "short": "Panther Ridge",
-   "area": "SR 70 east",
-   "x": 428,
-   "y": 159,
    "approx": false,
-   "miles": 9,
-   "summary": "Acreage estates; mostly flood zone X, high ground.",
-   "watch": "Many homes built before 2010; well and septic.",
+   "area": "SR 70 east",
    "facts": [
     [
      "Prices",
@@ -1529,25 +1615,25 @@
      "Ponds; some spring-fed lakes"
     ]
    ],
+   "id": "panther",
+   "miles": 9,
+   "name": "Panther Ridge",
+   "short": "Panther Ridge",
    "sources": [
     [
      "Sarasota Bay Real Estate",
      "https://sarasotabayrealestate.com/?p=24330"
     ]
-   ]
+   ],
+   "summary": "Acreage estates; mostly flood zone X, high ground.",
+   "type": "nb",
+   "watch": "Many homes built before 2010; well and septic.",
+   "x": 428,
+   "y": 159
   },
   {
-   "id": "berncreek",
-   "type": "nb",
-   "name": "Ranches at Bern Creek",
-   "short": "Bern Creek",
-   "area": "Fruitville side",
-   "x": 369,
-   "y": 398,
    "approx": false,
-   "miles": 9,
-   "summary": "5-acre homesites 4 miles from I-75.",
-   "watch": "Most homes built before 2010.",
+   "area": "Fruitville side",
    "facts": [
     [
      "Prices",
@@ -1566,25 +1652,25 @@
      "Ponds"
     ]
    ],
+   "id": "berncreek",
+   "miles": 9,
+   "name": "Ranches at Bern Creek",
+   "short": "Bern Creek",
    "sources": [
     [
      "LandSearch",
      "https://www.landsearch.com/properties/1701-bern-creek-loop-sarasota-fl-34240/5319695"
     ]
-   ]
+   ],
+   "summary": "5-acre homesites 4 miles from I-75.",
+   "type": "nb",
+   "watch": "Most homes built before 2010.",
+   "x": 369,
+   "y": 398
   },
   {
-   "id": "hiddenriver",
-   "type": "nb",
-   "name": "Hidden River",
-   "short": "Hidden River",
-   "area": "Myakka River",
-   "x": 561,
-   "y": 573,
    "approx": false,
-   "miles": 6,
-   "summary": "Fly-in and horse community with a river boat ramp.",
-   "watch": "Older homes; check river flood zones.",
+   "area": "Myakka River",
    "facts": [
     [
      "Prices",
@@ -1603,25 +1689,25 @@
      "Myakka River"
     ]
    ],
+   "id": "hiddenriver",
+   "miles": 6,
+   "name": "Hidden River",
+   "short": "Hidden River",
    "sources": [
     [
      "Estately listing",
      "https://www.estately.com/listings/info/4384-hidden-river-road"
     ]
-   ]
+   ],
+   "summary": "Fly-in and horse community with a river boat ramp.",
+   "type": "nb",
+   "watch": "Older homes; check river flood zones.",
+   "x": 561,
+   "y": 573
   },
   {
-   "id": "terranova",
-   "type": "nb",
-   "name": "Estates at TerraNova",
-   "short": "TerraNova",
-   "area": "Myakka River",
-   "x": 771,
-   "y": 588,
    "approx": false,
-   "miles": 4,
-   "summary": "Next to Miakka Golf Club and TerraNova equestrian center.",
-   "watch": "Estates from $3.3M.",
+   "area": "Myakka River",
    "facts": [
     [
      "Prices",
@@ -1640,29 +1726,29 @@
      "Myakka River"
     ]
    ],
+   "id": "terranova",
+   "miles": 4,
+   "name": "Estates at TerraNova",
+   "short": "TerraNova",
    "sources": [
     [
      "Zillow community",
      "https://www.zillow.com/community/estates-at-terranova/32093213_plid"
     ]
    ],
+   "summary": "Next to Miakka Golf Club and TerraNova equestrian center.",
+   "type": "nb",
+   "watch": "Mostly $2M and up.",
    "web": [
     "Builder listings",
     "https://www.zillow.com/community/estates-at-terranova/32093213_plid"
-   ]
+   ],
+   "x": 771,
+   "y": 588
   },
   {
-   "id": "hamptonlakes",
-   "type": "nb",
-   "name": "Hampton Lakes",
-   "short": "Hampton Lakes",
-   "area": "Fruitville side",
-   "x": 531,
-   "y": 395,
    "approx": false,
-   "miles": 5,
-   "summary": "Gated Medallion Home community on 3–8 acre lots off far-east Fruitville Rd. Built 2019–now.",
-   "watch": "Many homes now list above $1.5M. Well, septic and propane.",
+   "area": "Fruitville side",
    "facts": [
     [
      "Prices",
@@ -1681,6 +1767,10 @@
      "Ponds; some pond-front lots"
     ]
    ],
+   "id": "hamptonlakes",
+   "miles": 5,
+   "name": "Hampton Lakes",
+   "short": "Hampton Lakes",
    "sources": [
     [
      "Medallion Home (via NewHomeSource)",
@@ -1695,23 +1785,19 @@
      "https://www.bexrealty.com/FL/Sarasota/3574-recurve-circle/home/MFRA4654615"
     ]
    ],
+   "summary": "Gated Medallion Home community on 3–8 acre lots off far-east Fruitville Rd. Built 2019–now.",
+   "type": "nb",
+   "watch": "Many homes now list above $1.5M. Well, septic and propane.",
    "web": [
     "Builder homes and plans",
     "https://www.newhomesource.com/community/fl/sarasota/hampton-lakes-by-medallion-home/111937"
-   ]
+   ],
+   "x": 531,
+   "y": 395
   },
   {
-   "id": "calusa",
-   "type": "nb",
-   "name": "Calusa Country Club",
-   "short": "Calusa CC",
-   "area": "North LWR",
-   "x": 366,
-   "y": 101,
    "approx": false,
-   "miles": 11,
-   "summary": "Gated Lennar golf club off Bourneside, north of SR 70. Golf or social membership comes bundled.",
-   "watch": "Second club dues on top of Soleta. Pool optional on most homes.",
+   "area": "North LWR",
    "facts": [
     [
      "Prices",
@@ -1730,6 +1816,10 @@
      "Golf, lake and preserve lots"
     ]
    ],
+   "id": "calusa",
+   "miles": 11,
+   "name": "Calusa Country Club",
+   "short": "Calusa CC",
    "sources": [
     [
      "Lennar (via NewHomeSource)",
@@ -1740,23 +1830,19 @@
      "https://kaufmanrealty.com/listings/238853273/18845+CHERRYSTONE+WAY%2C+LAKEWOOD+RANCH%2C+FL+34211"
     ]
    ],
+   "summary": "Gated Lennar golf club off Bourneside, north of SR 70. Golf or social membership comes bundled.",
+   "type": "nb",
+   "watch": "Second club dues on top of Soleta. Pool optional on most homes.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/calusa-country-club/"
-   ]
+   ],
+   "x": 366,
+   "y": 101
   },
   {
-   "id": "delwebbcat",
-   "type": "nb",
-   "name": "Del Webb Catalina",
-   "short": "Del Webb",
-   "area": "North LWR",
-   "x": 348,
-   "y": 62,
    "approx": false,
-   "miles": 12,
-   "summary": "55+ community off Bourneside with a large amenity campus.",
-   "watch": "Age-restricted (55+). Mostly smaller homes.",
+   "area": "North LWR",
    "facts": [
     [
      "Prices",
@@ -1775,6 +1861,10 @@
      "70-acre lake"
     ]
    ],
+   "id": "delwebbcat",
+   "miles": 12,
+   "name": "Del Webb Catalina",
+   "short": "Del Webb",
    "sources": [
     [
      "LWR village page",
@@ -1785,23 +1875,19 @@
      "https://kaufmanrealty.com/listings/234334306/18824+INDIAN+ROCK+PLACE%2C+LAKEWOOD+RANCH%2C+FL+34211"
     ]
    ],
+   "summary": "55+ community off Bourneside with a large amenity campus.",
+   "type": "nb",
+   "watch": "Age-restricted. Mostly smaller homes.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/del-webb-catalina"
-   ]
+   ],
+   "x": 348,
+   "y": 62
   },
   {
-   "id": "cresswind",
-   "type": "nb",
-   "name": "Cresswind Lakewood Ranch",
-   "short": "Cresswind",
-   "area": "North LWR",
-   "x": 285,
-   "y": 63,
    "approx": false,
-   "miles": 13,
-   "summary": "Kolter 55+ community off Uihlein near SR 64.",
-   "watch": "Age-restricted. Far north for Soleta.",
+   "area": "North LWR",
    "facts": [
     [
      "Prices",
@@ -1820,6 +1906,10 @@
      "Some lake lots"
     ]
    ],
+   "id": "cresswind",
+   "miles": 13,
+   "name": "Cresswind Lakewood Ranch",
+   "short": "Cresswind",
    "sources": [
     [
      "Kolter (via NewHomeSource)",
@@ -1830,23 +1920,19 @@
      "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=5063%20Simons%20Ct%2C%20Bradenton%2C%20FL%2034211&benchmark=Public_AR_Current&format=json"
     ]
    ],
+   "summary": "Kolter 55+ community off Uihlein near SR 64.",
+   "type": "nb",
+   "watch": "Age-restricted. Far north for Soleta.",
    "web": [
     "Builder homes and plans",
     "https://www2.newhomesource.com/community/fl/lakewood-ranch/cresswind-lakewood-ranch-by-kolter-homes/140618"
-   ]
+   ],
+   "x": 285,
+   "y": 63
   },
   {
-   "id": "azario",
-   "type": "nb",
-   "name": "Esplanade at Azario",
-   "short": "Azario",
-   "area": "North LWR",
-   "x": 247,
-   "y": 34,
    "approx": false,
-   "miles": 14,
-   "summary": "Gated Taylor Morrison golf community off 44th Ave E, east of Lorraine.",
-   "watch": "Farthest golf option from Soleta. Golf club dues.",
+   "area": "North LWR",
    "facts": [
     [
      "Prices",
@@ -1865,6 +1951,10 @@
      "Golf and lake views"
     ]
    ],
+   "id": "azario",
+   "miles": 14,
+   "name": "Esplanade at Azario",
+   "short": "Azario",
    "sources": [
     [
      "55places community facts",
@@ -1874,20 +1964,16 @@
      "Location: Census geocoder, 15616 Derna Ter",
      "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=15616%20Derna%20Ter%2C%20Bradenton%2C%20FL%2034211&benchmark=Public_AR_Current&format=json"
     ]
-   ]
+   ],
+   "summary": "Gated Taylor Morrison golf community off 44th Ave E, east of Lorraine.",
+   "type": "nb",
+   "watch": "Farthest golf option from Soleta. Golf club dues.",
+   "x": 247,
+   "y": 34
   },
   {
-   "id": "solera",
-   "type": "nb",
-   "name": "Solera",
-   "short": "Solera",
-   "area": "North LWR",
-   "x": 286,
-   "y": 82,
    "approx": false,
-   "miles": 13,
-   "summary": "Family village by D.R. Horton with a community pool. Final homes selling.",
-   "watch": "Production lots, few private pools.",
+   "area": "North LWR",
    "facts": [
     [
      "Prices",
@@ -1906,6 +1992,10 @@
      "Some pond views"
     ]
    ],
+   "id": "solera",
+   "miles": 13,
+   "name": "Solera",
+   "short": "Solera",
    "sources": [
     [
      "D.R. Horton",
@@ -1916,23 +2006,19 @@
      "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=16812%20Harvest%20Moon%20Way%2C%20Bradenton%2C%20FL%2034211&benchmark=Public_AR_Current&format=json"
     ]
    ],
+   "summary": "Family village by D.R. Horton with a community pool. Final homes selling.",
+   "type": "nb",
+   "watch": "Production lots, few private pools.",
    "web": [
     "Builder site with homes for sale",
     "https://www.drhorton.com/florida/manatee-sarasota/lakewood-ranch/solera"
-   ]
+   ],
+   "x": 286,
+   "y": 82
   },
   {
-   "id": "avalonwoods",
-   "type": "nb",
-   "name": "Avalon Woods",
-   "short": "Avalon Woods",
-   "area": "North LWR",
-   "x": 208,
-   "y": 42,
    "approx": false,
-   "miles": 15,
-   "summary": "Value single-family homes with a $56/mo HOA.",
-   "watch": "Small homes; far from Soleta.",
+   "area": "North LWR",
    "facts": [
     [
      "Prices",
@@ -1951,6 +2037,10 @@
      "Limited"
     ]
    ],
+   "id": "avalonwoods",
+   "miles": 15,
+   "name": "Avalon Woods",
+   "short": "Avalon Woods",
    "sources": [
     [
      "LWR village page",
@@ -1961,23 +2051,19 @@
      "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=4640%20Arden%20Way%2C%20Bradenton%2C%20FL%2034211&benchmark=Public_AR_Current&format=json"
     ]
    ],
+   "summary": "Value single-family homes with a $56/mo HOA.",
+   "type": "nb",
+   "watch": "Small homes; far from Soleta.",
    "web": [
     "Village page with homes for sale",
     "https://lakewoodranch.com/our-villages/avalon-woods/"
-   ]
+   ],
+   "x": 208,
+   "y": 42
   },
   {
-   "id": "goldens",
-   "type": "nb",
-   "name": "Goldens (SR 70 & Verna Bethany)",
-   "short": "Goldens",
-   "area": "Myakka City",
-   "x": 564,
-   "y": 262,
    "approx": false,
-   "miles": 6,
-   "summary": "Older subdivision near SR 70 and Verna Bethany with new custom homes by Canvas Estate Homes.",
-   "watch": "No HOA; pools usually extra; mixed older homes.",
+   "area": "Myakka City",
    "facts": [
     [
      "Prices",
@@ -1996,6 +2082,10 @@
      "No"
     ]
    ],
+   "id": "goldens",
+   "miles": 6,
+   "name": "Goldens (SR 70 & Verna Bethany)",
+   "short": "Goldens",
    "sources": [
     [
      "Listing (Goldens First Add)",
@@ -2005,20 +2095,16 @@
      "Location: Estately listing coordinates",
      "https://estately.com/listings/info/26313-84th-avenue-e-myakka-city-fl-34251--3"
     ]
-   ]
+   ],
+   "summary": "Older subdivision near SR 70 and Verna Bethany with new custom homes by Canvas Estate Homes.",
+   "type": "nb",
+   "watch": "No HOA; pools usually extra; mixed older homes.",
+   "x": 564,
+   "y": 262
   },
   {
-   "id": "pomello",
-   "type": "nb",
-   "name": "Pomello Park",
-   "short": "Pomello Park",
-   "area": "Myakka City",
-   "x": 536,
-   "y": 136,
    "approx": false,
-   "miles": 8,
-   "summary": "Acreage off Verna Bethany, north of SR 70, with new custom estates.",
-   "watch": "New builds mostly $2M and up; agricultural zoning nearby.",
+   "area": "Myakka City",
    "facts": [
     [
      "Prices",
@@ -2037,6 +2123,10 @@
      "No"
     ]
    ],
+   "id": "pomello",
+   "miles": 8,
+   "name": "Pomello Park",
+   "short": "Pomello Park",
    "sources": [
     [
      "Listing (8015 Verna Bethany Rd)",
@@ -2046,20 +2136,16 @@
      "Location: LandSearch listing coordinates",
      "https://www.landsearch.com/properties/6305-253rd-st-e-myakka-city-fl-34251/5131210"
     ]
-   ]
+   ],
+   "summary": "Acreage off Verna Bethany, north of SR 70, with new custom estates.",
+   "type": "nb",
+   "watch": "High prices; agricultural zoning nearby.",
+   "x": 536,
+   "y": 136
   },
   {
-   "id": "belair",
-   "type": "nb",
-   "name": "Bel-Air Estates",
-   "short": "Bel-Air Est.",
-   "area": "Fruitville side",
-   "x": 487,
-   "y": 491,
    "approx": false,
-   "miles": 6,
-   "summary": "Deed-restricted equestrian community off Oakford Rd. Flood zone X on listings.",
-   "watch": "Homes built before 2010.",
+   "area": "Fruitville side",
    "facts": [
     [
      "Prices",
@@ -2078,6 +2164,10 @@
      "No"
     ]
    ],
+   "id": "belair",
+   "miles": 6,
+   "name": "Bel-Air Estates",
+   "short": "Bel-Air Est.",
    "sources": [
     [
      "Compass sale record",
@@ -2087,7 +2177,12 @@
      "Location: Census geocoder, 1985 Bel Air Star Pkwy",
      "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1985%20Bel%20Air%20Star%20Pkwy%2C%20Sarasota%2C%20FL%2034240&benchmark=Public_AR_Current&format=json"
     ]
-   ]
+   ],
+   "summary": "Deed-restricted equestrian community off Oakford Rd. Flood zone X on listings.",
+   "type": "nb",
+   "watch": "Homes built before 2010.",
+   "x": 487,
+   "y": 491
   }
  ]
 }
